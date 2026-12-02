@@ -9,884 +9,1729 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow">
   <title>SalesPulse | 営業プロセス達成管理 &amp; デイリー報告チャット</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans JP -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    /* =========================================================
+       1. リセット & ベース設計（外部CDN非依存・100%自己完結CSS）
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #e11d48;
+      --danger-soft: #fff1f2;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.18);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     html, body {
-      font-family: 'Inter', 'Noto Sans JP', sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
       height: 100dvh;
+      width: 100%;
       overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: none;
     }
-    /* iOS Safariの入力時自動ズームを防止（16px必須） */
+
+    /* 厳格な非表示ルール（モーダル等の初期漏洩を完全に防止） */
+    .is-hidden, [hidden] {
+      display: none !important;
+    }
+
+    /* iOS Safari 自動ズーム防止（16px必須） */
     input, textarea, select {
+      font-family: inherit;
       font-size: 16px !important;
+      color: var(--text-main);
     }
-    @media (min-width: 768px) {
-      input, textarea, select {
-        font-size: 14px !important;
-      }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
     }
-    /* カスタムスクロールバー */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+
+    /* スクロールバー美化 */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    /* =========================================================
+       2. パスコードロック画面 (#lock-screen)
+       ========================================================= */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
+
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(30, 41, 59, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 24px;
+      padding: 26px 22px;
+      color: #ffffff;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      text-align: center;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
+
+    .lock-icon-box {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(79, 70, 229, 0.22);
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .lock-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    .lock-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .lock-input {
+      width: 100%;
+      text-align: center;
+      letter-spacing: 0.35em;
+      font-weight: 800;
+      font-size: 20px !important;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid #475569;
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #ffffff !important;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .lock-input::placeholder {
+      letter-spacing: normal;
+      font-size: 13px;
+      font-weight: 400;
+      color: #64748b;
+    }
+
+    .lock-input:focus {
+      border-color: #818cf8;
+    }
+
+    .lock-error {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fb7185;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pin-btn {
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(51, 65, 85, 0.72);
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s, transform 0.08s;
+      user-select: none;
+    }
+
+    .pin-btn:hover { background: rgba(71, 85, 105, 0.9); }
+    .pin-btn:active { background: #4f46e5; transform: scale(0.96); }
+    .pin-btn.is-util {
+      background: rgba(15, 23, 42, 0.65);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .lock-remember {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .lock-remember input {
+      width: 16px;
+      height: 16px;
+      accent-color: #4f46e5;
+    }
+
+    .lock-submit-btn {
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      background: #4f46e5;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.38);
+      transition: background 0.15s;
+    }
+
+    .lock-submit-btn:hover { background: #4338ca; }
+
+    .lock-hint {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 14px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%, 75% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+    }
+    .shake { animation: shake 0.32s ease-in-out; }
+
+    /* =========================================================
+       3. メインアプリシェル (#app-shell)
+       ========================================================= */
+    #app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* トップヘッダー */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .month-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.14s;
+      white-space: nowrap;
+    }
+
+    .btn-primary-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+    .btn-primary-soft:hover { background: #e0e7ff; }
+
+    .btn-success-soft {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+    .btn-success-soft:hover { background: #d1fae5; }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .btn-dark:hover { background: #0f172a; }
+
+    /* =========================================================
+       4. 上部KPI進捗ダッシュボード（6指標常時表示）
+       ========================================================= */
+    .kpi-strip {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
+
+    .kpi-strip-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 16px 12px;
+    }
+
+    .kpi-strip-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-xs);
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+      min-width: 0;
+    }
+
+    .kpi-card:hover {
+      border-color: #818cf8;
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .kpi-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .kpi-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .kpi-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-rate {
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+    }
+
+    .kpi-rate.is-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .kpi-numbers {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .kpi-current {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .kpi-target {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .kpi-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kpi-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* =========================================================
+       5. メイン2カラムワークスペース（チャット & 案件管理）
+       ========================================================= */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    /* --- 左カラム：デイリー報告チャット --- */
+    .chat-feed {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: #f8fafc;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+    }
+
+    .msg-row.is-user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.is-bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg-row.is-user .msg-bubble {
+      background: var(--primary);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.22);
+    }
+
+    .msg-row.is-bot .msg-bubble {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-bottom-left-radius: 4px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .msg-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    .delta-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .delta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .delta-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .delta-chip.is-undone {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border-color: var(--border-color);
+      text-decoration: line-through;
+    }
+
+    .undo-btn {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .undo-btn:hover { background: #ffe4e6; }
+
+    /* クイック入力チップ＆入力欄 */
+    .chat-composer {
+      border-top: 1px solid var(--border-color);
+      background: #ffffff;
+      padding: 8px 12px 10px;
+      flex-shrink: 0;
+    }
+
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
       scrollbar-width: none;
     }
-    /* プログレスバーアニメーション */
-    .progress-fill {
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    .quick-chips::-webkit-scrollbar { display: none; }
+
+    .quick-chip {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      border: 1px solid var(--border-color);
+      transition: all 0.12s;
     }
-    /* メッセージ出現アニメーション */
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .quick-chip:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
     }
-    .msg-animate {
-      animation: fadeSlideUp 0.22s ease-out forwards;
+
+    .chat-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
     }
-    /* パスコード誤入力時のシェイクアニメーション */
-    @keyframes shakeHorizontal {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
+
+    .chat-input {
+      flex: 1;
+      resize: none;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 9px 12px;
+      min-height: 42px;
+      max-height: 110px;
+      line-height: 1.4;
+      outline: none;
+      background: #f8fafc;
+      transition: border-color 0.15s, background 0.15s;
     }
-    .animate-shake {
-      animation: shakeHorizontal 0.35s ease-in-out;
+
+    .chat-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .chat-send-btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .chat-send-btn:hover { background: var(--primary-hover); }
+
+    /* --- 右カラム：案件・ネクストアクション管理 --- */
+    .deal-filters {
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+      background: #fcfcfd;
+      flex-shrink: 0;
+      scrollbar-width: none;
+    }
+    .deal-filters::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+      transition: all 0.12s;
+    }
+    .filter-chip.is-active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .deals-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    .deal-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 0.15s;
+    }
+    .deal-card:hover { border-color: #a5b4fc; }
+    .deal-card.is-completed { opacity: 0.65; background: #f8fafc; }
+
+    .deal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .deal-client-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .deal-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .deal-client {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .deal-card.is-completed .deal-client {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .deal-profit {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .deal-action-box {
+      background: #f8fafc;
+      border: 1px solid #eef2f6;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      margin-bottom: 9px;
+      line-height: 1.45;
+    }
+
+    .deal-action-label {
+      font-weight: 800;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+
+    .deal-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .phase-select {
+      font-size: 12px !important;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .deal-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .due-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: var(--text-sub);
+    }
+    .due-badge.is-today {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+    .due-badge.is-overdue {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecdd3;
+    }
+
+    .icon-btn {
+      padding: 5px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-btn:hover { background: #f1f5f9; color: var(--text-main); }
+    .icon-btn.is-danger:hover { background: var(--danger-soft); color: var(--danger); }
+
+    /* =========================================================
+       6. モバイル下部ボトムナビゲーション (< 768px)
+       ========================================================= */
+    .mobile-nav {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .brand-sub { display: none; }
+      .header-inner { padding: 8px 12px; }
+      .btn-pill .hide-sm { display: none; }
+
+      .kpi-strip-inner { padding: 8px 12px; }
+      .kpi-strip-meta { display: none; }
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .kpi-card { padding: 7px 8px; }
+      .kpi-current { font-size: 15px; }
+      .kpi-target { font-size: 10px; }
+
+      .workspace {
+        display: block;
+        padding: 8px 10px;
+      }
+
+      .workspace > .panel {
+        height: 100%;
+      }
+
+      .workspace > .panel.mobile-hidden {
+        display: none !important;
+      }
+
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: #ffffff;
+        border-top: 1px solid var(--border-color);
+        padding-bottom: var(--safe-bottom);
+        flex-shrink: 0;
+        z-index: 25;
+      }
+
+      .mobile-nav-btn {
+        padding: 8px 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-sub);
+      }
+
+      .mobile-nav-btn.is-active {
+        color: var(--primary);
+      }
+    }
+
+    /* =========================================================
+       7. モーダル共通スタイル（通常時は必ず .is-hidden で非表示）
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88dvh;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 11px;
+      background: #ffffff;
+      outline: none;
+    }
+    .form-input:focus { border-color: var(--primary); }
+
+    .target-edit-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+    }
+
+    .section-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-box-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-box-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+
+    .btn-solid-primary {
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-solid-primary:hover { background: var(--primary-hover); }
+
+    .btn-ghost {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* トースト通知 */
+    #toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      pointer-events: none;
     }
   </style>
 </head>
-<body class="flex flex-col h-[100dvh] bg-slate-50 select-none sm:select-auto">
+<body>
 
-  <!-- ==================== パスコードロック画面オーバーレイ ==================== -->
-  <div id="lockScreen" class="fixed inset-0 z-[100] bg-slate-900 flex flex-col items-center justify-center p-4 overflow-y-auto">
-    <div id="lockCard" class="w-full max-w-sm bg-slate-800/90 border border-slate-700/80 rounded-3xl p-6 sm:p-7 shadow-2xl text-white backdrop-blur-md">
-      <div class="flex flex-col items-center text-center mb-5">
-        <div class="w-14 h-14 rounded-2xl bg-indigo-600/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center mb-3 shadow-inner">
-          <i data-lucide="shield-lock" class="w-7 h-7"></i>
-        </div>
-        <h1 class="text-lg font-extrabold tracking-tight text-white">SalesPulse</h1>
-        <p class="text-xs text-slate-400 mt-1">限定公開モード：パスコードを入力してください</p>
+  <!-- ==================== 1. パスコードロック画面 ==================== -->
+  <div id="lock-screen">
+    <div id="lock-card" class="lock-card">
+      <div class="lock-icon-box">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1 class="lock-title">SalesPulse</h1>
+      <p class="lock-subtitle">限定公開モード：パスコードを入力してください</p>
+
+      <input
+        type="password"
+        id="passcode-input"
+        class="lock-input"
+        inputmode="numeric"
+        autocomplete="off"
+        placeholder="パスコードを入力"
+        onkeydown="if(event.key==='Enter') verifyPasscode()"
+        oninput="document.getElementById('lock-error').textContent=''"
+      >
+      <div id="lock-error" class="lock-error"></div>
+
+      <div class="pin-grid">
+        <button type="button" class="pin-btn" onclick="appendPin('1')">1</button>
+        <button type="button" class="pin-btn" onclick="appendPin('2')">2</button>
+        <button type="button" class="pin-btn" onclick="appendPin('3')">3</button>
+        <button type="button" class="pin-btn" onclick="appendPin('4')">4</button>
+        <button type="button" class="pin-btn" onclick="appendPin('5')">5</button>
+        <button type="button" class="pin-btn" onclick="appendPin('6')">6</button>
+        <button type="button" class="pin-btn" onclick="appendPin('7')">7</button>
+        <button type="button" class="pin-btn" onclick="appendPin('8')">8</button>
+        <button type="button" class="pin-btn" onclick="appendPin('9')">9</button>
+        <button type="button" class="pin-btn is-util" onclick="clearPin()">クリア</button>
+        <button type="button" class="pin-btn" onclick="appendPin('0')">0</button>
+        <button type="button" class="pin-btn is-util" onclick="backspacePin()">⌫</button>
       </div>
 
-      <!-- パスコード入力インジケーター（ドット表示＆直接入力両対応） -->
-      <div class="mb-3">
-        <input
-          type="password"
-          id="passcodeInput"
-          inputmode="numeric"
-          autocomplete="off"
-          placeholder="パスコードを入力"
-          onkeydown="if(event.key==='Enter') verifyPasscode()"
-          oninput="clearLockError()"
-          class="w-full text-center tracking-[0.35em] font-extrabold text-xl bg-slate-900/90 border border-slate-600 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/30 rounded-2xl py-3 px-4 text-white placeholder:text-slate-500 placeholder:tracking-normal placeholder:text-sm placeholder:font-normal outline-none transition"
-        >
-        <p id="lockErrorMsg" class="text-rose-400 text-xs font-semibold text-center mt-2 min-h-[16px]"></p>
-      </div>
-
-      <!-- スマホでも押しやすいオンスクリーン・テンキー -->
-      <div class="grid grid-cols-3 gap-2 mb-4">
-        <button type="button" onclick="appendPinDigit('1')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">1</button>
-        <button type="button" onclick="appendPinDigit('2')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">2</button>
-        <button type="button" onclick="appendPinDigit('3')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">3</button>
-        <button type="button" onclick="appendPinDigit('4')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">4</button>
-        <button type="button" onclick="appendPinDigit('5')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">5</button>
-        <button type="button" onclick="appendPinDigit('6')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">6</button>
-        <button type="button" onclick="appendPinDigit('7')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">7</button>
-        <button type="button" onclick="appendPinDigit('8')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">8</button>
-        <button type="button" onclick="appendPinDigit('9')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">9</button>
-        <button type="button" onclick="clearPinInput()" class="h-12 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-rose-600/80 text-xs font-semibold text-slate-300 transition">クリア</button>
-        <button type="button" onclick="appendPinDigit('0')" class="h-12 rounded-xl bg-slate-700/60 hover:bg-slate-700 active:bg-indigo-600 text-lg font-bold transition">0</button>
-        <button type="button" onclick="backspacePinDigit()" class="h-12 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-300 flex items-center justify-center transition">
-          <i data-lucide="delete" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <!-- 端末記憶オプション＆解除ボタン -->
-      <label class="flex items-center justify-center gap-2 text-xs text-slate-300 mb-4 cursor-pointer select-none">
-        <input type="checkbox" id="rememberDeviceCheck" checked class="w-4 h-4 rounded border-slate-600 bg-slate-700 text-indigo-500 focus:ring-indigo-500">
+      <label class="lock-remember">
+        <input type="checkbox" id="remember-device" checked>
         <span>この端末でロック解除を記憶する</span>
       </label>
 
-      <button type="button" onclick="verifyPasscode()" class="w-full py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2">
-        <i data-lucide="unlock" class="w-4 h-4"></i>
-        <span>ロックを解除して開く</span>
+      <button type="button" class="lock-submit-btn" onclick="verifyPasscode()">
+        ロックを解除して開く
       </button>
     </div>
-    <p class="text-[11px] text-slate-500 mt-4">初期パスコード: 2026（解除後に変更可能）</p>
+    <p class="lock-hint">初期パスコード: 2026（解除後に設定画面から変更可能）</p>
   </div>
 
-  <!-- ==================== メインアプリ本体（認証後に表示） ==================== -->
-  <div id="appContainer" class="hidden flex-col h-[100dvh] w-full overflow-hidden">
+  <!-- ==================== 2. メインアプリ本体（認証後に表示） ==================== -->
+  <div id="app-shell" class="is-hidden">
 
-  <!-- ==================== トップヘッダー ==================== -->
-  <header class="bg-white border-b border-slate-200 shrink-0 z-30">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-13 py-2 flex items-center justify-between gap-2">
-      <!-- ロゴ＆タイトル -->
-      <div class="flex items-center gap-2">
-        <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0">
-          <i data-lucide="trending-up" class="w-4 h-4"></i>
-        </div>
-        <div>
-          <h1 class="font-extrabold text-base tracking-tight text-slate-900 leading-none">SalesPulse</h1>
-          <p class="text-[10px] text-slate-500 hidden sm:block mt-0.5">営業プロセス達成 &amp; デイリー報告</p>
-        </div>
-      </div>
-
-      <!-- 右側アクションボタン群 -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- スマホ用KPI折りたたみトグル -->
-        <button id="toggleKpiBarBtn" onclick="toggleMobileKpiStrip()" class="md:hidden px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-700 active:bg-slate-200 transition flex items-center gap-1">
-          <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-indigo-600"></i>
-          <span id="toggleKpiBarText">KPI表示</span>
-        </button>
-
-        <!-- 目標・実績編集ボタン -->
-        <button onclick="openTargetModal()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 active:bg-indigo-200 border border-indigo-200/80 transition flex items-center gap-1.5">
-          <i data-lucide="target" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">目標・実績編集</span>
-          <span class="sm:hidden">目標</span>
-        </button>
-
-        <!-- PC⇔スマホ データ連携ボタン -->
-        <button onclick="openSyncModal()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100 active:bg-emerald-200 border border-emerald-200/80 transition flex items-center gap-1.5">
-          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">PC⇔スマホ連携</span>
-          <span class="sm:hidden">同期</span>
-        </button>
-
-        <!-- 即時ロックボタン -->
-        <button onclick="lockAppNow()" title="画面をロックする" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-700 active:bg-slate-900 transition flex items-center gap-1">
-          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">ロック</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== 上部KPI進捗バー（PCは6枚横並び / スマホは折りたたみ可能） ==================== -->
-    <div id="topKpiWrapper" class="bg-slate-50/90 border-t border-slate-200/80 transition-all">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
-        <div class="hidden md:flex items-center justify-between mb-2">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800" id="currentMonthBadge">
-              今月のKPI進捗
-            </span>
-            <span class="text-xs text-slate-500">チャットで報告すると数値が自動加算されます（カードクリックで目標編集）</span>
+    <!-- トップヘッダー -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
           </div>
-          <span class="text-[11px] text-slate-400" id="lastUpdatedLabel">自動保存済み</span>
-        </div>
-
-        <!-- パスコード変更セクション -->
-        <div class="bg-indigo-50/60 border border-indigo-200/80 rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center gap-2 text-indigo-900 font-bold text-sm">
-            <i data-lucide="key-round" class="w-4 h-4 text-indigo-600"></i>
-            <span>パスコード（暗証番号）の変更</span>
-          </div>
-          <p class="text-slate-600">ロック画面のパスコード（初期値：2026）をお好みの数字・英数字に変更できます。</p>
-          <div class="flex gap-2">
-            <input type="text" id="newPasscodeInput" inputmode="numeric" placeholder="新しいパスコード（4桁以上推奨）" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 bg-white text-xs font-bold focus:border-indigo-500 outline-none">
-            <button type="button" onclick="updateCustomPasscode()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shrink-0 transition">
-              変更する
-            </button>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-name">SalesPulse</span>
+              <span id="month-badge" class="month-badge">2026年12月 進捗</span>
+            </div>
+            <div class="brand-sub">営業プロセス達成 &amp; デイリー報告チャット</div>
           </div>
         </div>
 
-        <!-- ファイル保存＆初期化 -->
-        <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button onclick="downloadJsonFile()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5">
-              <i data-lucide="hard-drive-download" class="w-3.5 h-3.5"></i> ファイル保存
-            </button>
-            <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="hard-drive-upload" class="w-3.5 h-3.5"></i> ファイル読込
-              <input type="file" accept=".json" class="hidden" onchange="importJsonFile(event)">
-            </label>
-          </div>
-          <button onclick="openResetConfirm()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs flex items-center gap-1.5">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 初期データに戻す
+        <div class="header-actions">
+          <button type="button" class="btn-pill btn-primary-soft" onclick="openTargetModal()">
+            <span>🎯 目標<span class="hide-sm">・実績編集</span></span>
+          </button>
+          <button type="button" class="btn-pill btn-success-soft" onclick="openSettingsModal()">
+            <span>🔄 <span class="hide-sm">同期・パスコード</span><span style="display:inline" class="show-sm">設定</span></span>
+          </button>
+          <button type="button" class="btn-pill btn-dark" onclick="lockAppNow()">
+            <span>🔒 <span class="hide-sm">ロック</span></span>
           </button>
         </div>
       </div>
-    </div>
+    </header>
+
+    <!-- 上部KPI進捗バー（6項目常時表示） -->
+    <section id="kpi-strip" class="kpi-strip">
+      <div class="kpi-strip-inner">
+        <div class="kpi-strip-meta">
+          <span>チャットで報告すると数値が自動加算されます（カードクリックでも目標・実績を編集可能）</span>
+          <span id="save-status">自動保存済み</span>
+        </div>
+        <div id="kpi-grid" class="kpi-grid"></div>
+      </div>
+    </section>
+
+    <!-- メイン2カラム（左：デイリー報告チャット / 右：案件・ネクストアクション） -->
+    <main class="workspace">
+      <!-- 左パネル：デイリー報告チャット -->
+      <section id="panel-chat" class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">💬 デイリー報告チャット</div>
+            <div class="panel-sub">例：「コール35件、アポ2件、ヒアリング1件、提案1件、受注1社、粗利80万円」</div>
+          </div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed"></div>
+
+        <div class="chat-composer">
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" onclick="insertTemplate('コール30件、アポ2件')">+ コール30件、アポ2件</button>
+            <button type="button" class="quick-chip" onclick="insertTemplate('ヒアリング2件、提案1件')">+ ヒアリング2件、提案1件</button>
+            <button type="button" class="quick-chip" onclick="insertTemplate('受注1社、粗利80万円')">+ 受注1社、粗利80万円</button>
+            <button type="button" class="quick-chip" onclick="insertTemplate('【案件】株式会社サンプル / 提案中 / 粗利120万 / 見積書送付')">+ 案件追加テンプレ</button>
+          </div>
+          <form class="chat-form" onsubmit="handleChatSubmit(event)">
+            <textarea
+              id="chat-input"
+              class="chat-input"
+              rows="1"
+              placeholder="今日の活動結果を入力して送信..."
+              oninput="autoResizeChat(this)"
+              onkeydown="handleChatKey(event)"
+            ></textarea>
+            <button type="submit" class="chat-send-btn">送信</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 右パネル：案件・ネクストアクション管理 -->
+      <section id="panel-deals" class="panel mobile-hidden">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">📋 案件・ネクストアクション管理</div>
+            <div id="deals-summary" class="panel-sub">進行中 0件 / 見込み粗利 0万円</div>
+          </div>
+          <button type="button" class="btn-pill btn-primary-soft" onclick="openDealModal()">
+            + 案件追加
+          </button>
+        </div>
+
+        <div id="deal-filters" class="deal-filters">
+          <button type="button" class="filter-chip is-active" data-phase="ALL" onclick="setDealFilter('ALL')">すべて</button>
+          <button type="button" class="filter-chip" data-phase="アポ済" onclick="setDealFilter('アポ済')">アポ済</button>
+          <button type="button" class="filter-chip" data-phase="ヒアリング" onclick="setDealFilter('ヒアリング')">ヒアリング</button>
+          <button type="button" class="filter-chip" data-phase="提案中" onclick="setDealFilter('提案中')">提案中</button>
+          <button type="button" class="filter-chip" data-phase="クロージング" onclick="setDealFilter('クロージング')">クロージング</button>
+          <button type="button" class="filter-chip" data-phase="受注" onclick="setDealFilter('受注')">受注</button>
+        </div>
+
+        <div id="deals-list" class="deals-list"></div>
+      </section>
+    </main>
+
+    <!-- スマホ専用下部ボトムナビゲーション -->
+    <nav class="mobile-nav">
+      <button type="button" id="nav-chat" class="mobile-nav-btn is-active" onclick="switchMobileTab('chat')">
+        <span style="font-size:17px;">💬</span>
+        <span>デイリー報告</span>
+      </button>
+      <button type="button" id="nav-deals" class="mobile-nav-btn" onclick="switchMobileTab('deals')">
+        <span style="font-size:17px;">📋</span>
+        <span>案件・アクション</span>
+      </button>
+      <button type="button" id="nav-target" class="mobile-nav-btn" onclick="openTargetModal()">
+        <span style="font-size:17px;">🎯</span>
+        <span>目標・実績編集</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- 2. 目標・実績編集モーダル -->
-  <div id="targetModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden msg-animate max-h-[90dvh] flex flex-col">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-          <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
-          今月の目標値・累計実績の編集
-        </h3>
-        <button onclick="closeTargetModal()" class="text-slate-400 hover:text-slate-600 p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- ==================== 3. 目標・実績編集モーダル（初期非表示） ==================== -->
+  <div id="target-modal" class="modal-backdrop is-hidden" onclick="if(event.target===this) closeTargetModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🎯 今月の目標値・累計実績の編集</h2>
+        <button type="button" class="icon-btn" onclick="closeTargetModal()">✕</button>
       </div>
-      <form onsubmit="saveTargets(event)" class="p-5 space-y-3 overflow-y-auto">
-        <p class="text-xs text-slate-500">各プロセスの目標値と現在の累計実績を直接修正できます。</p>
-        <div id="targetFormFields" class="space-y-2.5">
-          <!-- JSで生成 -->
+      <form onsubmit="saveTargets(event)" style="display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+        <div class="modal-body">
+          <p class="section-box-desc">各項目の「現在の実績」と「今月の目標」を直接入力して更新できます。</p>
+          <div style="display:grid;grid-template-columns:92px 1fr 1fr;gap:8px;padding:0 10px;font-size:11px;font-weight:700;color:#64748b;">
+            <span>項目</span>
+            <span>現在の実績</span>
+            <span>今月の目標</span>
+          </div>
+          <div id="target-fields" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closeTargetModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">キャンセル</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition">保存する</button>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" onclick="closeTargetModal()">キャンセル</button>
+          <button type="submit" class="btn-solid-primary">保存する</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 3. 新規案件追加・編集モーダル -->
-  <div id="dealModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden msg-animate max-h-[90dvh] flex flex-col">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 id="dealModalTitle" class="font-bold text-base text-slate-800 flex items-center gap-2">
-          <i data-lucide="briefcase" class="w-4 h-4 text-indigo-600"></i>
-          新規案件の登録
-        </h3>
-        <button onclick="closeDealModal()" class="text-slate-400 hover:text-slate-600 p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- ==================== 4. 案件追加・編集モーダル（初期非表示） ==================== -->
+  <div id="deal-modal" class="modal-backdrop is-hidden" onclick="if(event.target===this) closeDealModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="deal-modal-title" class="modal-title">新規案件の追加</h2>
+        <button type="button" class="icon-btn" onclick="closeDealModal()">✕</button>
       </div>
-      <form onsubmit="saveDeal(event)" class="p-5 space-y-3.5 overflow-y-auto">
-        <input type="hidden" id="dealIdInput">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">顧客名・案件名 <span class="text-rose-500">*</span></label>
-          <input type="text" id="dealClientInput" required placeholder="例：株式会社アルファテック（基幹刷新）" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">フェーズ</label>
-            <select id="dealPhaseInput" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:border-indigo-500 outline-none bg-white">
-              <option value="アポ">アポ</option>
-              <option value="ヒアリング">ヒアリング</option>
-              <option value="提案" selected>提案</option>
-              <option value="受注">受注</option>
-              <option value="失注">失注</option>
-            </select>
+      <form onsubmit="saveDeal(event)" style="display:flex;flex-direction:column;min-height:0;overflow:hidden;">
+        <div class="modal-body">
+          <input type="hidden" id="deal-id">
+          <div class="form-group">
+            <label class="form-label">顧客名・案件名 *</label>
+            <input type="text" id="deal-client" class="form-input" required placeholder="例：株式会社アルファテック">
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">見込み粗利（万円）</label>
-            <input type="number" id="dealProfitInput" min="0" step="1" value="50" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 focus:border-indigo-500 outline-none">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-group">
+              <label class="form-label">フェーズ</label>
+              <select id="deal-phase" class="form-input">
+                <option value="アポ済">アポ済</option>
+                <option value="ヒアリング">ヒアリング</option>
+                <option value="提案中" selected>提案中</option>
+                <option value="クロージング">クロージング</option>
+                <option value="受注">受注</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">見込み粗利（万円）</label>
+              <input type="number" id="deal-profit" class="form-input" min="0" step="1" value="50">
+            </div>
           </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">ネクストアクション内容 <span class="text-rose-500">*</span></label>
-          <input type="text" id="dealActionInput" required placeholder="例：最終見積書を送付し、決裁者同席MTGを調整" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 focus:border-indigo-500 outline-none">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">期日</label>
-          <div class="flex gap-2">
-            <input type="date" id="dealDueDateInput" required class="flex-1 rounded-xl border border-slate-300 px-3 py-2 focus:border-indigo-500 outline-none">
-            <button type="button" onclick="setQuickDueDate(0)" class="px-3 py-2 rounded-xl bg-slate-100 active:bg-slate-200 text-xs font-semibold text-slate-700">今日</button>
-            <button type="button" onclick="setQuickDueDate(1)" class="px-3 py-2 rounded-xl bg-slate-100 active:bg-slate-200 text-xs font-semibold text-slate-700">明日</button>
+          <div class="form-group">
+            <label class="form-label">ネクストアクション *</label>
+            <input type="text" id="deal-action" class="form-input" required placeholder="例：見積書を送付し、来週の決裁MTGを確定する">
+          </div>
+          <div class="form-group">
+            <label class="form-label">アクション期日</label>
+            <input type="date" id="deal-due" class="form-input" required>
           </div>
         </div>
-        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
-          <button type="button" onclick="closeDealModal()" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">キャンセル</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-xs transition">保存する</button>
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" onclick="closeDealModal()">キャンセル</button>
+          <button type="submit" class="btn-solid-primary">保存する</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 4. 書き方ヘルプモーダル -->
-  <div id="helpModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden msg-animate max-h-[85dvh] flex flex-col">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
-          チャット報告の書き方ガイド
-        </h3>
-        <button onclick="closeHelpModal()" class="text-slate-400 hover:text-slate-600 p-1">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+  <!-- ==================== 5. PC⇔スマホ連携 & パスコード設定モーダル（初期非表示） ==================== -->
+  <div id="settings-modal" class="modal-backdrop is-hidden" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title">🔄 PC⇔スマホ連携 &amp; パスコード設定</h2>
+        <button type="button" class="icon-btn" onclick="closeSettingsModal()">✕</button>
       </div>
-      <div class="p-5 space-y-4 overflow-y-auto text-xs text-slate-600 leading-relaxed select-text">
-        <div>
-          <h4 class="font-bold text-slate-800 text-sm mb-1">1. 活動実績の自動カウント</h4>
-          <p class="mb-2">文章の中に「キーワード ＋ 数字」を含めると自動でKPIに加算されます。</p>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-700">
-            今日はコール40件、アポ3件、A社とヒアリング1件、B社に提案1件、C社受注1件で粗利120万！
+      <div class="modal-body">
+        <!-- PC⇔スマホ連携 -->
+        <div class="section-box">
+          <div class="section-box-title">📱 PCとスマホでデータを引き継ぐ</div>
+          <p class="section-box-desc">下のボタンで発行される「引き継ぎ用URL」をLINEやメールで別端末に送って開くと、現在の進捗・チャット・案件データがそのまま復元されます。</p>
+          <button type="button" class="btn-solid-primary" onclick="copySyncUrl()">引き継ぎ用URLをコピーする</button>
+        </div>
+
+        <!-- パスコード変更 -->
+        <div class="section-box">
+          <div class="section-box-title">🔑 パスコード（暗証番号）の変更</div>
+          <p class="section-box-desc">現在の初期パスコード（2026）を任意の4桁以上の数字・英数字に変更できます。</p>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="new-passcode" class="form-input" inputmode="numeric" placeholder="新しいパスコード（4桁以上）">
+            <button type="button" class="btn-solid-primary" style="white-space:nowrap;" onclick="changePasscode()">変更</button>
           </div>
-          <p class="mt-1.5 text-[11px] text-slate-500">対応キーワード：コール(架電/TEL)、アポ、ヒアリング(商談/面談)、提案、受注(成約)、粗利(売上/利益)</p>
         </div>
-        <div>
-          <h4 class="font-bold text-slate-800 text-sm mb-1">2. チャットから直接「案件追加」</h4>
-          <p class="mb-2">行頭に <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">【案件】</code> をつけてスラッシュ区切りで送ると、案件管理ボードに直接登録されます。</p>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 font-mono text-[11px] text-slate-700">
-            【案件】〇〇商事 / 提案 / 粗利80万 / 見積書送付
+
+        <!-- データ管理 -->
+        <div class="section-box">
+          <div class="section-box-title">💾 データバックアップ・初期化</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" style="font-size:12px;" onclick="exportBackupJson()">JSON保存</button>
+            <label class="btn-ghost" style="font-size:12px;cursor:pointer;">
+              JSON読込
+              <input type="file" accept=".json" style="display:none;" onchange="importBackupJson(event)">
+            </label>
+            <button type="button" class="btn-ghost" style="font-size:12px;color:#e11d48;" onclick="resetAllData()">データ初期化</button>
           </div>
         </div>
-        <div class="pt-2 flex justify-end">
-          <button onclick="closeHelpModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition">閉じる</button>
-        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-ghost" onclick="closeSettingsModal()">閉じる</button>
       </div>
     </div>
   </div>
-
-  <!-- 5. 確認ダイアログモーダル -->
-  <div id="confirmModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 msg-animate">
-      <div class="flex items-center gap-3 mb-3">
-        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 id="confirmTitle" class="font-bold text-sm text-slate-800">確認</h3>
-          <p id="confirmMessage" class="text-xs text-slate-500 mt-0.5">この操作を実行しますか？</p>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 mt-4">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">キャンセル</button>
-        <button id="confirmExecuteBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">実行する</button>
-      </div>
-    </div>
-  </div>
-
-  </div><!-- /#appContainer -->
 
   <!-- トースト通知 -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[110] transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none w-max max-w-[90vw]">
-    <div class="bg-slate-900/95 text-white px-4 py-2.5 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2">
-      <i id="toastIcon" data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-      <span id="toastMessage">保存しました</span>
-    </div>
-  </div>
+  <div id="toast" class="is-hidden">保存しました</div>
 
   <script>
-    // ==========================================
-    // 0. パスコードロック・セキュリティ制御
-    // ==========================================
-    const PASSCODE_STORAGE_KEY = 'sales_pulse_custom_passcode_v1';
-    const UNLOCK_REMEMBER_KEY = 'sales_pulse_unlocked_device_v1';
+    /* =========================================================
+       1. 定数・パスコード認証管理
+       ========================================================= */
+    const STORAGE_KEY = 'salespulse_v3_data';
+    const PASSCODE_KEY = 'salespulse_v3_passcode';
+    const UNLOCKED_KEY = 'salespulse_v3_unlocked';
     const DEFAULT_PASSCODE = '2026';
-    let isAppUnlocked = false;
+
+    const KPI_DEFS = [
+      { key: 'calls',     label: 'コール',     unit: '件', color: '#0284c7', defaultTarget: 300 },
+      { key: 'appos',     label: 'アポ',       unit: '件', color: '#4f46e5', defaultTarget: 25  },
+      { key: 'hearings',  label: 'ヒアリング', unit: '件', color: '#7c3aed', defaultTarget: 20  },
+      { key: 'proposals', label: '提案',       unit: '件', color: '#d97706', defaultTarget: 15  },
+      { key: 'wins',      label: '受注者数',   unit: '社', color: '#059669', defaultTarget: 5   },
+      { key: 'profit',    label: '粗利',       unit: '万円', color: '#e11d48', defaultTarget: 500 }
+    ];
 
     function getActivePasscode() {
-      return localStorage.getItem(PASSCODE_STORAGE_KEY) || DEFAULT_PASSCODE;
+      return localStorage.getItem(PASSCODE_KEY) || DEFAULT_PASSCODE;
     }
 
-    function appendPinDigit(digit) {
-      const input = document.getElementById('passcodeInput');
-      input.value = (input.value || '') + digit;
-      clearLockError();
-      // 現在のパスコード桁数と一致したら自動判定してスムーズに解除
+    function appendPin(num) {
+      const input = document.getElementById('passcode-input');
+      input.value = (input.value || '') + num;
+      document.getElementById('lock-error').textContent = '';
       if (input.value === getActivePasscode()) {
         verifyPasscode();
       }
     }
 
-    function backspacePinDigit() {
-      const input = document.getElementById('passcodeInput');
+    function backspacePin() {
+      const input = document.getElementById('passcode-input');
       input.value = (input.value || '').slice(0, -1);
-      clearLockError();
+      document.getElementById('lock-error').textContent = '';
     }
 
-    function clearPinInput() {
-      const input = document.getElementById('passcodeInput');
+    function clearPin() {
+      const input = document.getElementById('passcode-input');
       input.value = '';
-      clearLockError();
-    }
-
-    function clearLockError() {
-      document.getElementById('lockErrorMsg').textContent = '';
+      document.getElementById('lock-error').textContent = '';
     }
 
     function verifyPasscode() {
-      const input = document.getElementById('passcodeInput');
-      const entered = (input.value || '').trim();
+      const input = document.getElementById('passcode-input');
+      const val = (input.value || '').trim();
       const correct = getActivePasscode();
 
-      if (entered === correct) {
-        const remember = document.getElementById('rememberDeviceCheck').checked;
-        if (remember) {
-          localStorage.setItem(UNLOCK_REMEMBER_KEY, correct);
+      if (val === correct) {
+        if (document.getElementById('remember-device').checked) {
+          localStorage.setItem(UNLOCKED_KEY, correct);
         } else {
-          localStorage.removeItem(UNLOCK_REMEMBER_KEY);
+          localStorage.removeItem(UNLOCKED_KEY);
         }
         unlockApp();
       } else {
-        document.getElementById('lockErrorMsg').textContent = 'パスコードが正しくありません';
-        const card = document.getElementById('lockCard');
-        card.classList.remove('animate-shake');
-        void card.offsetWidth; // reflow
-        card.classList.add('animate-shake');
+        document.getElementById('lock-error').textContent = 'パスコードが正しくありません';
+        const card = document.getElementById('lock-card');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
         input.value = '';
         input.focus();
       }
     }
 
     function unlockApp() {
-      isAppUnlocked = true;
-      document.getElementById('lockScreen').classList.add('hidden');
-      const container = document.getElementById('appContainer');
-      container.classList.remove('hidden');
-      container.classList.add('flex');
-
-      // 認証後に初めてデータを読み込み描画（DOMへの事前露出防止）
-      loadState();
+      document.getElementById('lock-screen').classList.add('is-hidden');
+      document.getElementById('app-shell').classList.remove('is-hidden');
+      loadAppState();
       renderAll();
-      if (window.innerWidth < 768) {
-        isMobileKpiExpanded = true;
-        document.getElementById('toggleKpiBarText').textContent = 'KPI隠す';
-      }
-      lucide.createIcons();
     }
 
     function lockAppNow() {
-      isAppUnlocked = false;
-      localStorage.removeItem(UNLOCK_REMEMBER_KEY);
-      // メモリ・DOM上の表示をクリアしてロック画面へ戻す
-      document.getElementById('kpiGrid').innerHTML = '';
-      document.getElementById('chatMessages').innerHTML = '';
-      document.getElementById('dealsList').innerHTML = '';
-      document.getElementById('appContainer').classList.add('hidden');
-      document.getElementById('appContainer').classList.remove('flex');
-
-      const input = document.getElementById('passcodeInput');
-      input.value = '';
-      clearLockError();
-      document.getElementById('lockScreen').classList.remove('hidden');
-      lucide.createIcons();
+      localStorage.removeItem(UNLOCKED_KEY);
+      document.getElementById('app-shell').classList.add('is-hidden');
+      document.getElementById('passcode-input').value = '';
+      document.getElementById('lock-error').textContent = '';
+      document.getElementById('lock-screen').classList.remove('is-hidden');
       showToast('画面をロックしました');
     }
 
-    function updateCustomPasscode() {
-      const newVal = (document.getElementById('newPasscodeInput').value || '').trim();
+    function changePasscode() {
+      const newVal = (document.getElementById('new-passcode').value || '').trim();
       if (newVal.length < 4) {
-        showToast('4文字以上のパスコードを入力してください', 'error');
+        showToast('4文字以上のパスコードを入力してください');
         return;
       }
-      localStorage.setItem(PASSCODE_STORAGE_KEY, newVal);
-      if (localStorage.getItem(UNLOCK_REMEMBER_KEY)) {
-        localStorage.setItem(UNLOCK_REMEMBER_KEY, newVal);
+      localStorage.setItem(PASSCODE_KEY, newVal);
+      if (localStorage.getItem(UNLOCKED_KEY)) {
+        localStorage.setItem(UNLOCKED_KEY, newVal);
       }
-      document.getElementById('newPasscodeInput').value = '';
-      showToast(`パスコードを「${newVal}」に変更しました`);
+      document.getElementById('new-passcode').value = '';
+      showToast('パスコードを変更しました');
     }
 
-    // ==========================================
-    // 1. 状態管理・定数定義
-    // ==========================================
-    const STORAGE_KEY = 'sales_pulse_responsive_v2';
-
-    const KPI_META = [
-      { key: 'calls', label: 'コール', unit: '件', icon: 'phone-call', color: 'sky' },
-      { key: 'appos', label: 'アポ', unit: '件', icon: 'calendar-check', color: 'indigo' },
-      { key: 'hearings', label: 'ヒアリング', unit: '件', icon: 'messages-square', color: 'violet' },
-      { key: 'proposals', label: '提案', unit: '件', icon: 'file-text', color: 'amber' },
-      { key: 'wins', label: '受注者数', unit: '社', icon: 'handshake', color: 'emerald' },
-      { key: 'profit', label: '粗利', unit: '万円', icon: 'japanese-yen', color: 'rose' }
-    ];
-
-    function getOffsetDateStr(offsetDays = 0) {
+    /* =========================================================
+       2. 状態管理・サンプル初期データ
+       ========================================================= */
+    function getDateOffset(days) {
       const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      return `${yyyy}-${mm}-${dd}`;
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
-    function getInitialSampleData() {
-      const today = getOffsetDateStr(0);
-      const tomorrow = getOffsetDateStr(1);
-      const nextWeek = getOffsetDateStr(4);
+    function createInitialState() {
+      const kpis = {};
+      KPI_DEFS.forEach(def => {
+        kpis[def.key] = { current: 0, target: def.defaultTarget };
+      });
+      // わかりやすい初期サンプル値
+      kpis.calls.current = 145;
+      kpis.appos.current = 12;
+      kpis.hearings.current = 9;
+      kpis.proposals.current = 6;
+      kpis.wins.current = 2;
+      kpis.profit.current = 180;
 
       return {
-        kpis: {
-          calls: { current: 320, target: 500 },
-          appos: { current: 16, target: 25 },
-          hearings: { current: 12, target: 20 },
-          proposals: { current: 8, target: 12 },
-          wins: { current: 3, target: 5 },
-          profit: { current: 240, target: 400 }
-        },
+        kpis,
         messages: [
           {
-            id: 'msg_init_1',
+            id: 'm1',
             sender: 'bot',
-            text: 'お疲れ様です！今日の営業活動をチャットで報告してください。\n例：「今日はコール40件、アポ3件、A社とヒアリング1件、B社に提案1件、C社受注1件で粗利120万！」',
-            timestamp: '09:00',
+            text: 'お疲れ様です！今日の営業活動をチャットで報告してください。\n「コール35件、アポ2件、粗利80万円」のように送ると上部の達成バーへ自動加算されます。',
+            time: '09:00',
             deltas: null,
-            undone: false
-          },
-          {
-            id: 'msg_init_2',
-            sender: 'user',
-            text: '今日はコール40件、アポ2件獲得！株式会社フューチャーテックへ提案1件実施しました。',
-            timestamp: '18:00',
-            deltas: null,
-            undone: false
-          },
-          {
-            id: 'msg_init_3',
-            sender: 'bot',
-            text: '報告を受け付け、上部のKPI進捗に反映しました！お疲れ様です！',
-            timestamp: '18:00',
-            deltas: { calls: 40, appos: 2, proposals: 1 },
             undone: false
           }
         ],
         deals: [
           {
-            id: 'deal_1',
+            id: 'd1',
             client: '株式会社フューチャーテック',
-            phase: '提案',
+            phase: '提案中',
             profit: 120,
-            nextAction: '最終見積書とROI試算表を送付し、決裁者MTG確定',
-            dueDate: today,
+            nextAction: '最終見積書を送付し、決裁者同席MTGの日程を確定する',
+            dueDate: getDateOffset(0),
             completed: false
           },
           {
-            id: 'deal_2',
-            client: '株式会社クラウドワークス',
+            id: 'd2',
+            client: '株式会社クラウドネクスト',
             phase: 'ヒアリング',
             profit: 80,
-            nextAction: '課題整理シート共有＆次回提案日程の調整',
-            dueDate: tomorrow,
-            completed: false
-          },
-          {
-            id: 'deal_3',
-            client: '合同会社ブルースカイ',
-            phase: 'アポ',
-            profit: 60,
-            nextAction: '初回オンライン商談（事前ヒアリング項目確認）',
-            dueDate: nextWeek,
+            nextAction: '課題ヒアリングシートを共有し次回提案アポを取得',
+            dueDate: getDateOffset(1),
             completed: false
           }
         ]
       };
     }
 
-    let appState = null;
-    let currentDealFilter = 'ALL';
-    let currentMobileTab = 'chat';
-    let isMobileKpiExpanded = true;
+    let state = null;
+    let currentFilter = 'ALL';
 
-    // ==========================================
-    // 2. ストレージ保存・URLデータ引き継ぎ読み込み
-    // ==========================================
-    function loadState() {
-      // 1. URLハッシュに共有データ(#sync=...)が含まれているかチェック
+    function loadAppState() {
+      // URLハッシュからの同期データを優先チェック
       try {
         const hash = window.location.hash;
         if (hash && hash.startsWith('#sync=')) {
-          const encoded = hash.slice(6);
-          const jsonStr = decodeURIComponent(escape(atob(encoded)));
-          const sharedData = JSON.parse(jsonStr);
-          if (sharedData && sharedData.kpis && sharedData.deals) {
-            appState = sharedData;
-            saveState(false);
-            // URLをクリーンに戻す
+          const decoded = decodeURIComponent(escape(atob(hash.slice(6))));
+          const parsed = JSON.parse(decoded);
+          if (parsed && parsed.kpis && parsed.deals) {
+            state = parsed;
+            saveAppState(false);
             history.replaceState(null, '', window.location.pathname + window.location.search);
-            setTimeout(() => showToast('共有リンクからデータを同期しました！'), 400);
+            setTimeout(() => showToast('引き継ぎリンクからデータを復元しました！'), 300);
             return;
           }
         }
       } catch (e) {
-        console.error('URL sync parse failed:', e);
+        console.error(e);
       }
 
-      // 2. localStorageから読み込み
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          appState = JSON.parse(raw);
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = JSON.parse(saved);
         } else {
-          appState = getInitialSampleData();
-          saveState(false);
+          state = createInitialState();
+          saveAppState(false);
         }
       } catch (e) {
-        appState = getInitialSampleData();
+        state = createInitialState();
       }
     }
 
-    function saveState(showStatus = true) {
+    function saveAppState(updateLabel = true) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-        if (showStatus) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (updateLabel) {
           const now = new Date();
-          const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-          const lbl = document.getElementById('lastUpdatedLabel');
-          if (lbl) lbl.textContent = `自動保存 ${timeStr}`;
+          const hh = String(now.getHours()).padStart(2, '0');
+          const mm = String(now.getMinutes()).padStart(2, '0');
+          document.getElementById('save-status').textContent = `自動保存 ${hh}:${mm}`;
         }
       } catch (e) {
-        showToast('ブラウザへの保存に失敗しました', 'error');
+        showToast('保存に失敗しました');
       }
     }
 
-    // ==========================================
-    // 3. KPI ダッシュボード描画（PC横並び＆スマホコンパクト）
-    // ==========================================
+    /* =========================================================
+       3. KPIダッシュボード描画
+       ========================================================= */
     function renderKPIs() {
-      const grid = document.getElementById('kpiGrid');
-      const mobileDetailList = document.getElementById('mobileKpiDetailList');
       const now = new Date();
-      document.getElementById('currentMonthBadge').textContent = `${now.getFullYear()}年${now.getMonth() + 1}月 進捗`;
+      document.getElementById('month-badge').textContent = `${now.getFullYear()}年${now.getMonth() + 1}月 進捗`;
 
-      const colorMap = {
-        sky: { bg: 'bg-sky-50', text: 'text-sky-600', bar: 'bg-sky-500' },
-        indigo: { bg: 'bg-indigo-50', text: 'text-indigo-600', bar: 'bg-indigo-600' },
-        violet: { bg: 'bg-violet-50', text: 'text-violet-600', bar: 'bg-violet-600' },
-        amber: { bg: 'bg-amber-50', text: 'text-amber-600', bar: 'bg-amber-500' },
-        emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', bar: 'bg-emerald-500' },
-        rose: { bg: 'bg-rose-50', text: 'text-rose-600', bar: 'bg-rose-500' }
-      };
-
-      // 上部バー用カードHTML
-      grid.innerHTML = KPI_META.map(meta => {
-        const data = appState.kpis[meta.key] || { current: 0, target: 1 };
-        const rate = data.target > 0 ? Math.round((data.current / data.target) * 100) : 0;
-        const barWidth = Math.min(rate, 100);
-        const c = colorMap[meta.color];
-        const isAchieved = rate >= 100;
+      const grid = document.getElementById('kpi-grid');
+      grid.innerHTML = KPI_DEFS.map(def => {
+        const item = state.kpis[def.key] || { current: 0, target: def.defaultTarget };
+        const rate = item.target > 0 ? Math.round((item.current / item.target) * 100) : 0;
+        const barPct = Math.min(rate, 100);
+        const isDone = rate >= 100;
 
         return `
-          <div onclick="openTargetModal()" class="cursor-pointer bg-white rounded-xl p-2 sm:p-2.5 border border-slate-200/90 hover:border-indigo-300 shadow-2xs transition">
-            <div class="flex items-center justify-between mb-1">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <span class="w-5 h-5 rounded-md ${c.bg} ${c.text} flex items-center justify-center shrink-0">
-                  <i data-lucide="${meta.icon}" class="w-3 h-3"></i>
-                </span>
-                <span class="text-[11px] sm:text-xs font-bold text-slate-700 truncate">${meta.label}</span>
+          <div class="kpi-card" onclick="openTargetModal()">
+            <div class="kpi-card-top">
+              <div class="kpi-label-wrap">
+                <span class="kpi-dot" style="background:${def.color};"></span>
+                <span class="kpi-name">${def.label}</span>
               </div>
-              <span class="text-[11px] font-extrabold ${isAchieved ? 'text-emerald-600' : 'text-slate-500'}">
-                ${rate}%
-              </span>
+              <span class="kpi-rate ${isDone ? 'is-done' : ''}">${rate}%</span>
             </div>
-            <div class="flex items-baseline justify-between mb-1">
-              <div class="truncate">
-                <span class="text-sm sm:text-base font-extrabold text-slate-900">${data.current.toLocaleString()}</span>
-                <span class="text-[10px] text-slate-400 font-medium">/ ${data.target.toLocaleString()}${meta.unit}</span>
-              </div>
+            <div class="kpi-numbers">
+              <span class="kpi-current">${Number(item.current).toLocaleString()}</span>
+              <span class="kpi-target">/ ${Number(item.target).toLocaleString()}${def.unit}</span>
             </div>
-            <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${isAchieved ? 'bg-emerald-500' : c.bar} rounded-full progress-fill" style="width: ${barWidth}%"></div>
+            <div class="kpi-bar-bg">
+              <div class="kpi-bar-fill" style="width:${barPct}%;background:${isDone ? '#059669' : def.color};"></div>
             </div>
           </div>
         `;
       }).join('');
-
-      // スマホタブ3（KPI・目標詳細）用カードHTML
-      if (mobileDetailList) {
-        mobileDetailList.innerHTML = KPI_META.map(meta => {
-          const data = appState.kpis[meta.key] || { current: 0, target: 1 };
-          const rate = data.target > 0 ? Math.round((data.current / data.target) * 100) : 0;
-          const barWidth = Math.min(rate, 100);
-          const remain = Math.max(0, Math.round((data.target - data.current) * 10) / 10);
-          const c = colorMap[meta.color];
-          const isAchieved = rate >= 100;
-
-          return `
-            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80">
-              <div class="flex items-center justify-between mb-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-8 h-8 rounded-xl ${c.bg} ${c.text} flex items-center justify-center">
-                    <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
-                  </span>
-                  <div>
-                    <div class="text-sm font-bold text-slate-800">${meta.label}</div>
-                    <div class="text-[11px] text-slate-500">${isAchieved ? '目標達成おめでとうございます！' : `目標まであと ${remain.toLocaleString()}${meta.unit}`}</div>
-                  </div>
-                </div>
-                <span class="text-sm font-extrabold px-2.5 py-1 rounded-lg ${isAchieved ? 'bg-emerald-100 text-emerald-700' : 'bg-white text-slate-700 border border-slate-200'}">
-                  ${rate}%
-                </span>
-              </div>
-              <div class="flex items-baseline justify-between text-xs mb-1.5">
-                <span class="font-extrabold text-lg text-slate-900">${data.current.toLocaleString()} <span class="text-xs font-normal text-slate-500">${meta.unit}</span></span>
-                <span class="text-slate-500">目標: ${data.target.toLocaleString()}${meta.unit}</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-200/80 rounded-full overflow-hidden">
-                <div class="h-full ${isAchieved ? 'bg-emerald-500' : c.bar} rounded-full progress-fill" style="width: ${barWidth}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      lucide.createIcons();
     }
 
-    function toggleMobileKpiStrip() {
-      const wrapper = document.getElementById('topKpiWrapper');
-      const txt = document.getElementById('toggleKpiBarText');
-      isMobileKpiExpanded = !isMobileKpiExpanded;
-      if (isMobileKpiExpanded) {
-        wrapper.classList.remove('hidden');
-        txt.textContent = 'KPI隠す';
-      } else {
-        wrapper.classList.add('hidden');
-        txt.textContent = 'KPI表示';
-      }
-    }
+    /* =========================================================
+       4. デイリー報告チャット解析 & 描画
+       ========================================================= */
+    function parseReportText(text) {
+      const norm = text
+        .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+        .replace(/,/g, '');
 
-    // ==========================================
-    // 4. 自然文パーサー＆チャット報告処理
-    // ==========================================
-    function parseDailyReport(text) {
-      const normalized = text.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-                             .replace(/,/g, '');
-      const deltas = {};
-
-      const patterns = [
-        {
-          key: 'calls',
-          regexes: [
-            /(?:コール|架電|テレアポ|TEL|電話)[^\d\n]{0,8}?(\d+)\s*(?:件|回|本)?/gi,
-            /(\d+)\s*(?:件|回|本)?\s*(?:の)?(?:コール|架電)/gi
-          ]
-        },
-        {
-          key: 'appos',
-          regexes: [
-            /(?:アポ|アポイント)[^\d\n]{0,8}?(\d+)\s*(?:件|社|本)?/gi,
-            /(\d+)\s*(?:件|社)?\s*(?:の)?(?:アポ|アポイント)/gi
-          ]
-        },
-        {
-          key: 'hearings',
-          regexes: [
-            /(?:ヒアリング|商談|面談|初回面談)[^\d\n]{0,8}?(\d+)\s*(?:件|社|回)?/gi,
-            /(\d+)\s*(?:件|社)?\s*(?:の)?(?:ヒアリング|商談)/gi
-          ]
-        },
-        {
-          key: 'proposals',
-          regexes: [
-            /(?:提案|プレゼン|見積提示)[^\d\n]{0,8}?(\d+)\s*(?:件|社|本)?/gi,
-            /(\d+)\s*(?:件|社)?\s*(?:の)?(?:提案|プレゼン)/gi
-          ]
-        },
-        {
-          key: 'wins',
-          regexes: [
-            /(?:受注|成約|契約|クロージング)[^\d\n]{0,8}?(\d+)\s*(?:件|社)?/gi,
-            /(\d+)\s*(?:件|社)?\s*(?:の)?(?:受注|成約)/gi
-          ]
-        },
-        {
-          key: 'profit',
-          regexes: [
-            /(?:粗利|利益|売上|受注額|金額)[^\d\n]{0,8}?(\d+(?:\.\d+)?)\s*(?:万|万円)?/gi,
-            /(\d+(?:\.\d+)?)\s*万円/gi
-          ]
-        }
+      const rules = [
+        { key: 'calls',     rx: /(?:コール|架電|テレアポ|TEL|電話)[^\d\n]{0,8}?(\d+)\s*(?:件|回|本)?/gi },
+        { key: 'appos',     rx: /(?:アポ|アポイント)[^\d\n]{0,8}?(\d+)\s*(?:件|社|本)?/gi },
+        { key: 'hearings',  rx: /(?:ヒアリング|面談|初回商談|商談)[^\d\n]{0,8}?(\d+)\s*(?:件|社|回)?/gi },
+        { key: 'proposals', rx: /(?:提案|プレゼン|見積)[^\d\n]{0,8}?(\d+)\s*(?:件|社|本)?/gi },
+        { key: 'wins',      rx: /(?:受注者数|受注者|受注|成約|契約)[^\d\n]{0,8}?(\d+)\s*(?:社|件|名)?/gi },
+        { key: 'profit',    rx: /(?:粗利|利益|売上|受注額)[^\d\n]{0,8}?(\d+(?:\.\d+)?)\s*(?:万円|万)?/gi }
       ];
 
-      patterns.forEach(({ key, regexes }) => {
+      const deltas = {};
+      rules.forEach(({ key, rx }) => {
         let sum = 0;
-        const matchedSpans = [];
-        regexes.forEach(rx => {
-          let match;
-          while ((match = rx.exec(normalized)) !== null) {
-            const start = match.index;
-            const end = start + match[0].length;
-            const isOverlapping = matchedSpans.some(span => !(end <= span.start || start >= span.end));
-            if (!isOverlapping) {
-              const val = parseFloat(match[1]);
-              if (!isNaN(val) && val > 0) {
-                sum += val;
-                matchedSpans.push({ start, end });
-              }
-            }
-          }
-        });
+        let m;
+        while ((m = rx.exec(norm)) !== null) {
+          const val = parseFloat(m[1]);
+          if (!isNaN(val) && val > 0) sum += val;
+        }
         if (sum > 0) deltas[key] = Math.round(sum * 10) / 10;
       });
-
       return deltas;
     }
 
-    function parseDealFromChat(text) {
-      const lines = text.split('\n');
-      const createdDeals = [];
-
-      lines.forEach(line => {
+    function parseDealLine(text) {
+      const added = [];
+      text.split('\n').forEach(line => {
         const trimmed = line.trim();
         if (trimmed.startsWith('【案件】') || trimmed.startsWith('[案件]')) {
-          const body = trimmed.replace(/^(?:【案件】|\[案件\])\s*/, '');
-          const parts = body.split(/[\/／|｜]/).map(p => p.trim()).filter(Boolean);
-          if (parts.length >= 1) {
+          const raw = trimmed.replace(/^(?:【案件】|\[案件\])\s*/, '');
+          const parts = raw.split(/[\/／|｜]/).map(s => s.trim()).filter(Boolean);
+          if (parts.length > 0) {
             const client = parts[0];
-            let phase = '提案';
-            let profit = 0;
+            let phase = '提案中';
+            let profit = 50;
             let nextAction = '次回フォローアップ';
-            let dueDate = getOffsetDateStr(1);
 
-            parts.slice(1).forEach(part => {
-              if (/^(アポ|ヒアリング|提案|受注|失注)$/.test(part)) {
-                phase = part;
-              } else if (/粗利|売上|\d+万/.test(part)) {
-                const numMatch = part.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).match(/(\d+)/);
-                if (numMatch) profit = parseInt(numMatch[1], 10);
+            parts.slice(1).forEach(p => {
+              if (/^(アポ済|ヒアリング|提案中|クロージング|受注)$/.test(p)) {
+                phase = p;
+              } else if (/粗利|売上|\d+万/.test(p)) {
+                const nm = p.replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0)).match(/(\d+)/);
+                if (nm) profit = parseInt(nm[1], 10);
               } else {
-                nextAction = part;
-                if (part.includes('今日') || part.includes('本日')) dueDate = getOffsetDateStr(0);
-                else if (part.includes('明日')) dueDate = getOffsetDateStr(1);
-                else if (part.includes('明後日')) dueDate = getOffsetDateStr(2);
-                else if (part.includes('来週')) dueDate = getOffsetDateStr(7);
+                nextAction = p;
               }
             });
 
-            const newDeal = {
-              id: 'deal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            const deal = {
+              id: 'd_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
               client,
               phase,
               profit,
               nextAction,
-              dueDate,
-              completed: phase === '受注' || phase === '失注'
+              dueDate: getDateOffset(1),
+              completed: phase === '受注'
             };
-            appState.deals.unshift(newDeal);
-            createdDeals.push(newDeal);
+            state.deals.unshift(deal);
+            added.push(deal);
           }
         }
       });
-
-      return createdDeals;
+      return added;
     }
 
     function handleChatSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById('chatInput');
+      const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
 
       const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
-      appState.messages.push({
-        id: 'msg_' + Date.now(),
+      state.messages.push({
+        id: 'u_' + Date.now(),
         sender: 'user',
         text,
-        timestamp: timeStr,
+        time,
         deltas: null,
         undone: false
       });
@@ -894,625 +1739,424 @@
       input.value = '';
       input.style.height = 'auto';
 
-      const deltas = parseDailyReport(text);
-      const createdDeals = parseDealFromChat(text);
+      const deltas = parseReportText(text);
+      const newDeals = parseDealLine(text);
       const hasDeltas = Object.keys(deltas).length > 0;
 
       if (hasDeltas) {
-        Object.entries(deltas).forEach(([key, val]) => {
-          if (appState.kpis[key]) {
-            appState.kpis[key].current = Math.round((appState.kpis[key].current + val) * 10) / 10;
+        Object.entries(deltas).forEach(([k, v]) => {
+          if (state.kpis[k]) {
+            state.kpis[k].current = Math.round((state.kpis[k].current + v) * 10) / 10;
           }
         });
       }
 
-      let botText = '';
-      if (hasDeltas && createdDeals.length > 0) {
-        botText = `報告を受け付け、KPI進捗の更新と新規案件（${createdDeals.map(d => d.client).join('、')}）の登録を完了しました！`;
+      let reply = 'メモとして記録しました！（「コール30件、アポ2件、粗利80万円」のように入力すると自動集計されます）';
+      if (hasDeltas && newDeals.length > 0) {
+        reply = `報告を受け付け、KPI数値の加算と案件（${newDeals.map(d => d.client).join('、')}）の登録を完了しました！`;
       } else if (hasDeltas) {
-        botText = '報告ありがとうございます！KPI進捗ダッシュボードに数値を加算しました。';
-      } else if (createdDeals.length > 0) {
-        botText = `案件管理ボードに「${createdDeals.map(d => d.client).join('、')}」を追加しました！`;
-      } else {
-        botText = 'メモとして記録しました！（数値を自動加算したい場合は「コール30件」「アポ2件」「粗利80万」のように入力してください）';
+        reply = 'デイリー報告を反映しました！上部のKPI進捗に自動加算しています。';
+      } else if (newDeals.length > 0) {
+        reply = `案件ボードに「${newDeals.map(d => d.client).join('、')}」を追加しました！`;
       }
 
-      appState.messages.push({
-        id: 'msg_bot_' + (Date.now() + 1),
+      state.messages.push({
+        id: 'b_' + (Date.now() + 1),
         sender: 'bot',
-        text: botText,
-        timestamp: timeStr,
+        text: reply,
+        time,
         deltas: hasDeltas ? deltas : null,
         undone: false
       });
 
-      saveState();
+      saveAppState();
       renderKPIs();
       renderChat();
-      if (createdDeals.length > 0) renderDeals();
+      if (newDeals.length > 0) renderDeals();
     }
 
-    function autoResizeTextarea(el) {
-      el.style.height = 'auto';
-      el.style.height = Math.min(el.scrollHeight, 112) + 'px';
-    }
-
-    function handleChatKeydown(e) {
-      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.innerWidth >= 768) {
-        e.preventDefault();
-        handleChatSubmit(e);
-      }
-    }
-
-    function undoMessageDeltas(msgId) {
-      const msg = appState.messages.find(m => m.id === msgId);
+    function undoChatDeltas(msgId) {
+      const msg = state.messages.find(m => m.id === msgId);
       if (!msg || !msg.deltas || msg.undone) return;
 
-      Object.entries(msg.deltas).forEach(([key, val]) => {
-        if (appState.kpis[key]) {
-          appState.kpis[key].current = Math.max(0, Math.round((appState.kpis[key].current - val) * 10) / 10);
+      Object.entries(msg.deltas).forEach(([k, v]) => {
+        if (state.kpis[k]) {
+          state.kpis[k].current = Math.max(0, Math.round((state.kpis[k].current - v) * 10) / 10);
         }
       });
-
       msg.undone = true;
-      saveState();
+      saveAppState();
       renderKPIs();
       renderChat();
       showToast('加算された数値を取り消しました');
     }
 
     function renderChat() {
-      const container = document.getElementById('chatMessages');
-      container.innerHTML = appState.messages.map(msg => {
+      const feed = document.getElementById('chat-feed');
+      feed.innerHTML = state.messages.map(msg => {
         if (msg.sender === 'user') {
           return `
-            <div class="flex flex-col items-end msg-animate">
-              <div class="max-w-[85%] sm:max-w-[75%] bg-indigo-600 text-white rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-2xs text-sm whitespace-pre-wrap leading-relaxed">${escapeHtml(msg.text)}</div>
-              <span class="text-[10px] text-slate-400 mt-1 mr-1">${msg.timestamp}</span>
-            </div>
-          `;
-        } else {
-          let deltaBadgesHtml = '';
-          if (msg.deltas && Object.keys(msg.deltas).length > 0) {
-            const badges = Object.entries(msg.deltas).map(([key, val]) => {
-              const meta = KPI_META.find(m => m.key === key);
-              return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${msg.undone ? 'bg-slate-100 text-slate-400 line-through' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${meta.label} +${val}${meta.unit}</span>`;
-            }).join(' ');
-
-            const undoControl = msg.undone
-              ? `<span class="text-[11px] text-slate-400 italic">取り消し済み</span>`
-              : `<button onclick="undoMessageDeltas('${msg.id}')" class="text-[11px] text-rose-600 active:bg-rose-100 hover:bg-rose-50 px-2 py-1 rounded-lg font-semibold transition flex items-center gap-1">
-                   <i data-lucide="rotate-ccw" class="w-3 h-3"></i> 取り消す
-                 </button>`;
-
-            deltaBadgesHtml = `
-              <div class="mt-2 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap gap-1">${badges}</div>
-                ${undoControl}
-              </div>
-            `;
-          }
-
-          return `
-            <div class="flex items-start gap-2 msg-animate">
-              <div class="w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
-                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
-              </div>
-              <div class="flex flex-col items-start max-w-[86%] sm:max-w-[78%]">
-                <div class="bg-white border border-slate-200/90 text-slate-800 rounded-2xl rounded-tl-xs px-3.5 py-2.5 shadow-2xs text-sm whitespace-pre-wrap leading-relaxed">
-                  <div>${escapeHtml(msg.text)}</div>
-                  ${deltaBadgesHtml}
-                </div>
-                <span class="text-[10px] text-slate-400 mt-1 ml-1">${msg.timestamp}</span>
-              </div>
+            <div class="msg-row is-user">
+              <div class="msg-bubble">${escapeHtml(msg.text)}</div>
+              <span class="msg-time">${msg.time}</span>
             </div>
           `;
         }
+
+        let deltaHtml = '';
+        if (msg.deltas && Object.keys(msg.deltas).length > 0) {
+          const chips = Object.entries(msg.deltas).map(([k, v]) => {
+            const def = KPI_DEFS.find(d => d.key === k);
+            return `<span class="delta-chip ${msg.undone ? 'is-undone' : ''}">${def.label} +${v}${def.unit}</span>`;
+          }).join('');
+
+          const undoAction = msg.undone
+            ? `<span style="font-size:11px;color:#94a3b8;">取り消し済み</span>`
+            : `<button type="button" class="undo-btn" onclick="undoChatDeltas('${msg.id}')">取り消す</button>`;
+
+          deltaHtml = `
+            <div class="delta-box">
+              <div class="delta-chips">${chips}</div>
+              ${undoAction}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="msg-row is-bot">
+            <div class="msg-bubble">${escapeHtml(msg.text)}${deltaHtml}</div>
+            <span class="msg-time">${msg.time}</span>
+          </div>
+        `;
       }).join('');
 
-      lucide.createIcons();
-      container.scrollTop = container.scrollHeight;
+      feed.scrollTop = feed.scrollHeight;
     }
 
-    function insertTemplate(type) {
-      const input = document.getElementById('chatInput');
-      if (type === 'daily') {
-        input.value = '今日はコール30件、アポ2件、ヒアリング1件、提案1件実施！';
-      } else if (type === 'win') {
-        input.value = '〇〇社より受注1件獲得！粗利100万円確定しました！';
-      } else if (type === 'deal') {
-        input.value = '【案件】〇〇商事 / 提案 / 粗利80万 / 見積書送付';
-      }
-      autoResizeTextarea(input);
+    function insertTemplate(txt) {
+      const input = document.getElementById('chat-input');
+      input.value = txt;
+      autoResizeChat(input);
       input.focus();
     }
 
-    // ==========================================
-    // 5. 案件・ネクストアクション管理
-    // ==========================================
-    function setDealFilter(filter) {
-      currentDealFilter = filter;
+    function autoResizeChat(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 110) + 'px';
+    }
+
+    function handleChatKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && window.innerWidth >= 768) {
+        e.preventDefault();
+        handleChatSubmit(e);
+      }
+    }
+
+    /* =========================================================
+       5. 案件・ネクストアクション管理
+       ========================================================= */
+    function setDealFilter(phase) {
+      currentFilter = phase;
       document.querySelectorAll('.filter-chip').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.className = 'filter-chip px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition shrink-0';
-        } else {
-          btn.className = 'filter-chip px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition shrink-0';
-        }
+        btn.classList.toggle('is-active', btn.dataset.phase === phase);
       });
       renderDeals();
     }
 
     function renderDeals() {
-      const list = document.getElementById('dealsList');
-      const filtered = currentDealFilter === 'ALL'
-        ? appState.deals
-        : appState.deals.filter(d => d.phase === currentDealFilter);
+      const activeDeals = state.deals.filter(d => !d.completed);
+      const totalProfit = activeDeals.reduce((sum, d) => sum + (Number(d.profit) || 0), 0);
+      document.getElementById('deals-summary').textContent = `進行中 ${activeDeals.length}件 / 見込み粗利 ${totalProfit.toLocaleString()}万円`;
 
-      const activeDeals = appState.deals.filter(d => !d.completed && d.phase !== '失注');
-      const totalPipelineProfit = activeDeals.reduce((acc, d) => acc + (Number(d.profit) || 0), 0);
-      document.getElementById('dealsSummaryText').textContent = `進行中 ${activeDeals.length}件 / 見込み粗利 ${totalPipelineProfit.toLocaleString()}万円`;
+      const filtered = currentFilter === 'ALL'
+        ? state.deals
+        : state.deals.filter(d => d.phase === currentFilter);
 
-      const badge = document.getElementById('bottomNavDealBadge');
-      if (badge) {
-        badge.textContent = activeDeals.length;
-        badge.classList.toggle('hidden', activeDeals.length === 0);
-      }
-
+      const list = document.getElementById('deals-list');
       if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-12 px-4">
-            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
-              <i data-lucide="folder-open" class="w-6 h-6"></i>
-            </div>
-            <p class="text-sm font-semibold text-slate-600">該当する案件がありません</p>
-            <p class="text-xs text-slate-400 mt-1">「新規案件」ボタンまたはチャットから追加できます</p>
-          </div>
-        `;
-        lucide.createIcons();
+        list.innerHTML = `<div style="text-align:center;padding:36px 16px;color:#94a3b8;font-size:13px;">該当する案件がありません。「+ 案件追加」から登録できます。</div>`;
         return;
       }
 
-      const phaseBadgeColors = {
-        'アポ': 'bg-indigo-50 text-indigo-700 border-indigo-200',
-        'ヒアリング': 'bg-violet-50 text-violet-700 border-violet-200',
-        '提案': 'bg-amber-50 text-amber-700 border-amber-200',
-        '受注': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-        '失注': 'bg-slate-100 text-slate-500 border-slate-200'
-      };
-
-      const todayStr = getOffsetDateStr(0);
-      const tomorrowStr = getOffsetDateStr(1);
-
+      const today = getDateOffset(0);
       const sorted = [...filtered].sort((a, b) => {
         if (a.completed !== b.completed) return a.completed ? 1 : -1;
         return (a.dueDate || '').localeCompare(b.dueDate || '');
       });
 
       list.innerHTML = sorted.map(deal => {
-        let dueLabel = deal.dueDate;
-        let dueStyle = 'text-slate-500 bg-slate-100';
-        if (!deal.completed && deal.phase !== '失注') {
-          if (deal.dueDate < todayStr) {
-            dueLabel = `期限切れ (${deal.dueDate.slice(5)})`;
-            dueStyle = 'text-rose-700 bg-rose-50 border border-rose-200 font-bold';
-          } else if (deal.dueDate === todayStr) {
-            dueLabel = '今日まで';
-            dueStyle = 'text-amber-700 bg-amber-50 border border-amber-200 font-bold';
-          } else if (deal.dueDate === tomorrowStr) {
-            dueLabel = '明日まで';
-            dueStyle = 'text-indigo-700 bg-indigo-50 font-semibold';
+        let dueText = `期日: ${deal.dueDate}`;
+        let dueCls = 'due-badge';
+        if (!deal.completed && deal.dueDate) {
+          if (deal.dueDate < today) {
+            dueText = `期限切れ (${deal.dueDate.slice(5)})`;
+            dueCls = 'due-badge is-overdue';
+          } else if (deal.dueDate === today) {
+            dueText = '今日まで';
+            dueCls = 'due-badge is-today';
           }
         }
 
+        const phases = ['アポ済', 'ヒアリング', '提案中', 'クロージング', '受注'];
         return `
-          <div class="bg-white rounded-2xl p-3.5 border ${deal.completed ? 'border-slate-200/60 opacity-65' : 'border-slate-200 hover:border-indigo-300'} shadow-2xs transition">
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <input
-                  type="checkbox"
-                  ${deal.completed ? 'checked' : ''}
-                  onchange="toggleDealComplete('${deal.id}')"
-                  class="w-5 h-5 rounded-md border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0"
-                >
-                <h3 class="text-sm font-bold text-slate-800 truncate ${deal.completed ? 'line-through text-slate-400' : ''}">${escapeHtml(deal.client)}</h3>
+          <div class="deal-card ${deal.completed ? 'is-completed' : ''}">
+            <div class="deal-top">
+              <div class="deal-client-row">
+                <input type="checkbox" class="deal-check" ${deal.completed ? 'checked' : ''} onchange="toggleDealDone('${deal.id}')">
+                <span class="deal-client">${escapeHtml(deal.client)}</span>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <span class="text-xs font-extrabold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-lg">
-                  ${Number(deal.profit).toLocaleString()}万円
-                </span>
-                <button onclick="openDealModal('${deal.id}')" class="p-1.5 text-slate-400 hover:text-indigo-600 rounded-lg transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-                <button onclick="deleteDeal('${deal.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg transition">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
+              <span class="deal-profit">粗利 ${Number(deal.profit).toLocaleString()}万円</span>
             </div>
 
-            <div class="pl-7 mb-2.5">
-              <p class="text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
-                <span class="font-bold text-slate-500 mr-1">Next:</span>${escapeHtml(deal.nextAction)}
-              </p>
+            <div class="deal-action-box">
+              <span class="deal-action-label">Next:</span>${escapeHtml(deal.nextAction)}
             </div>
 
-            <div class="pl-7 flex items-center justify-between gap-2">
-              <select
-                onchange="changeDealPhase('${deal.id}', this.value)"
-                class="text-xs font-bold px-2.5 py-1 rounded-lg border outline-none cursor-pointer ${phaseBadgeColors[deal.phase] || 'bg-slate-100'}"
-              >
-                ${['アポ', 'ヒアリング', '提案', '受注', '失注'].map(p => `<option value="${p}" ${deal.phase === p ? 'selected' : ''}>${p}</option>`).join('')}
+            <div class="deal-bottom">
+              <select class="phase-select" onchange="updateDealPhase('${deal.id}', this.value)">
+                ${phases.map(p => `<option value="${p}" ${deal.phase === p ? 'selected' : ''}>${p}</option>`).join('')}
               </select>
 
-              <span class="text-[11px] px-2.5 py-1 rounded-lg flex items-center gap-1 ${dueStyle}">
-                <i data-lucide="clock" class="w-3 h-3"></i>${dueLabel}
-              </span>
+              <div class="deal-meta-right">
+                <span class="${dueCls}">${dueText}</span>
+                <button type="button" class="icon-btn" title="編集" onclick="openDealModal('${deal.id}')">✏️</button>
+                <button type="button" class="icon-btn is-danger" title="削除" onclick="deleteDeal('${deal.id}')">🗑️</button>
+              </div>
             </div>
           </div>
         `;
       }).join('');
-
-      lucide.createIcons();
     }
 
-    function toggleDealComplete(id) {
-      const deal = appState.deals.find(d => d.id === id);
-      if (!deal) return;
-      deal.completed = !deal.completed;
-      saveState();
+    function toggleDealDone(id) {
+      const d = state.deals.find(x => x.id === id);
+      if (!d) return;
+      d.completed = !d.completed;
+      saveAppState();
       renderDeals();
-      showToast(deal.completed ? 'アクションを完了にしました' : '未完了に戻しました');
+      showToast(d.completed ? 'アクションを完了にしました' : '未完了に戻しました');
     }
 
-    function changeDealPhase(id, newPhase) {
-      const deal = appState.deals.find(d => d.id === id);
-      if (!deal) return;
-      deal.phase = newPhase;
-      if (newPhase === '受注' || newPhase === '失注') deal.completed = true;
-      saveState();
+    function updateDealPhase(id, phase) {
+      const d = state.deals.find(x => x.id === id);
+      if (!d) return;
+      d.phase = phase;
+      if (phase === '受注') d.completed = true;
+      saveAppState();
       renderDeals();
-      showToast(`フェーズを「${newPhase}」に変更しました`);
+      showToast(`フェーズを「${phase}」に変更しました`);
     }
 
     function deleteDeal(id) {
-      appState.deals = appState.deals.filter(d => d.id !== id);
-      saveState();
+      state.deals = state.deals.filter(x => x.id !== id);
+      saveAppState();
       renderDeals();
       showToast('案件を削除しました');
     }
 
-    // ==========================================
-    // 6. スマホ下部ボトムタブ切り替え
-    // ==========================================
-    function switchMobileTab(tab) {
-      currentMobileTab = tab;
-      const pChat = document.getElementById('panelChat');
-      const pDeals = document.getElementById('panelDeals');
-      const pKpi = document.getElementById('panelKpiMobile');
-
-      const nChat = document.getElementById('navTabChat');
-      const nDeals = document.getElementById('navTabDeals');
-      const nKpi = document.getElementById('navTabKpi');
-
-      [pChat, pDeals, pKpi].forEach(el => {
-        el.classList.add('hidden');
-        el.classList.remove('flex');
-      });
-
-      [nChat, nDeals, nKpi].forEach(btn => {
-        btn.classList.remove('text-indigo-600', 'font-bold');
-        btn.classList.add('text-slate-500', 'font-medium');
-      });
-
-      if (tab === 'chat') {
-        pChat.classList.remove('hidden');
-        pChat.classList.add('flex');
-        nChat.classList.add('text-indigo-600', 'font-bold');
-        nChat.classList.remove('text-slate-500', 'font-medium');
-      } else if (tab === 'deals') {
-        pDeals.classList.remove('hidden');
-        pDeals.classList.add('flex');
-        nDeals.classList.add('text-indigo-600', 'font-bold');
-        nDeals.classList.remove('text-slate-500', 'font-medium');
-      } else if (tab === 'kpi') {
-        pKpi.classList.remove('hidden');
-        pKpi.classList.add('flex');
-        nKpi.classList.add('text-indigo-600', 'font-bold');
-        nKpi.classList.remove('text-slate-500', 'font-medium');
-      }
-    }
-
-    // ==========================================
-    // 7. PC⇔スマホ データ連携機能（共有URL・JSON）
-    // ==========================================
-    function openSyncModal() {
-      document.getElementById('syncJsonText').value = '';
-      document.getElementById('syncModal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-    function closeSyncModal() {
-      document.getElementById('syncModal').classList.add('hidden');
-    }
-
-    function copyTextToClipboard(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        return true;
-      } catch (err) {
-        document.body.removeChild(textarea);
-        return false;
-      }
-    }
-
-    function copyShareUrl() {
-      try {
-        // 直近30件のメッセージに絞ってURL長をコンパクトに維持
-        const compactState = {
-          kpis: appState.kpis,
-          messages: appState.messages.slice(-30),
-          deals: appState.deals
-        };
-        const jsonStr = JSON.stringify(compactState);
-        const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-        const baseUrl = window.location.origin + window.location.pathname;
-        const shareUrl = `${baseUrl}#sync=${encoded}`;
-
-        if (copyTextToClipboard(shareUrl)) {
-          showToast('引き継ぎ用URLをコピーしました！スマホ等で開いてください');
-        } else {
-          document.getElementById('syncJsonText').value = shareUrl;
-          showToast('下の欄にURLを表示しました。コピーしてご利用ください');
-        }
-      } catch (e) {
-        showToast('URLの生成に失敗しました', 'error');
-      }
-    }
-
-    function exportJsonToTextarea() {
-      const jsonStr = JSON.stringify(appState);
-      const area = document.getElementById('syncJsonText');
-      area.value = jsonStr;
-      if (copyTextToClipboard(jsonStr)) {
-        showToast('JSONデータを書き出し＆コピーしました');
-      }
-    }
-
-    function importJsonFromTextarea() {
-      const raw = document.getElementById('syncJsonText').value.trim();
-      if (!raw) {
-        showToast('JSONデータを貼り付けてください', 'error');
-        return;
-      }
-      try {
-        // もしURLがそのまま貼られた場合にも対応
-        let jsonStr = raw;
-        if (raw.includes('#sync=')) {
-          const encoded = raw.split('#sync=')[1];
-          jsonStr = decodeURIComponent(escape(atob(encoded)));
-        }
-        const parsed = JSON.parse(jsonStr);
-        if (parsed && parsed.kpis && parsed.deals) {
-          appState = {
-            kpis: parsed.kpis,
-            messages: parsed.messages || [],
-            deals: parsed.deals
-          };
-          saveState();
-          renderAll();
-          closeSyncModal();
-          showToast('データを正常に読み込みました！');
-        } else {
-          showToast('データ形式が正しくありません', 'error');
-        }
-      } catch (e) {
-        showToast('読み込みに失敗しました。文字列を確認してください', 'error');
-      }
-    }
-
-    function downloadJsonFile() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `salespulse_backup_${getOffsetDateStr(0)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('バックアップファイルを保存しました');
-    }
-
-    function importJsonFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.kpis && parsed.deals) {
-            appState = parsed;
-            saveState();
-            renderAll();
-            closeSyncModal();
-            showToast('ファイルからデータを復元しました');
-          }
-        } catch (err) {
-          showToast('ファイルの読み込みに失敗しました', 'error');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    // ==========================================
-    // 8. その他モーダル・ユーティリティ
-    // ==========================================
+    /* =========================================================
+       6. モーダル制御（目標編集 / 案件追加 / 設定・同期）
+       ========================================================= */
     function openTargetModal() {
-      const container = document.getElementById('targetFormFields');
-      container.innerHTML = KPI_META.map(meta => {
-        const val = appState.kpis[meta.key];
+      const container = document.getElementById('target-fields');
+      container.innerHTML = KPI_DEFS.map(def => {
+        const val = state.kpis[def.key];
         return `
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-            <div class="flex items-center gap-1.5 mb-2">
-              <i data-lucide="${meta.icon}" class="w-3.5 h-3.5 text-indigo-600"></i>
-              <span class="text-xs font-bold text-slate-800">${meta.label}（${meta.unit}）</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">現在の累計実績</label>
-                <input type="number" step="0.1" min="0" id="edit_current_${meta.key}" value="${val.current}" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white focus:border-indigo-500 outline-none">
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">今月の目標値</label>
-                <input type="number" step="0.1" min="1" id="edit_target_${meta.key}" value="${val.target}" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 bg-white focus:border-indigo-500 outline-none">
-              </div>
-            </div>
+          <div class="target-edit-row">
+            <span style="font-size:12.5px;font-weight:800;">${def.label}（${def.unit}）</span>
+            <input type="number" step="0.1" min="0" id="inp-cur-${def.key}" class="form-input" value="${val.current}">
+            <input type="number" step="0.1" min="1" id="inp-tgt-${def.key}" class="form-input" value="${val.target}">
           </div>
         `;
       }).join('');
-      document.getElementById('targetModal').classList.remove('hidden');
-      lucide.createIcons();
+      document.getElementById('target-modal').classList.remove('is-hidden');
     }
 
     function closeTargetModal() {
-      document.getElementById('targetModal').classList.add('hidden');
+      document.getElementById('target-modal').classList.add('is-hidden');
     }
 
     function saveTargets(e) {
       e.preventDefault();
-      KPI_META.forEach(meta => {
-        const cur = parseFloat(document.getElementById(`edit_current_${meta.key}`).value);
-        const tgt = parseFloat(document.getElementById(`edit_target_${meta.key}`).value);
-        appState.kpis[meta.key] = {
-          current: isNaN(cur) ? 0 : cur,
-          target: isNaN(tgt) || tgt <= 0 ? 1 : tgt
+      KPI_DEFS.forEach(def => {
+        const c = parseFloat(document.getElementById(`inp-cur-${def.key}`).value);
+        const t = parseFloat(document.getElementById(`inp-tgt-${def.key}`).value);
+        state.kpis[def.key] = {
+          current: isNaN(c) ? 0 : c,
+          target: isNaN(t) || t <= 0 ? 1 : t
         };
       });
-      saveState();
+      saveAppState();
       renderKPIs();
       closeTargetModal();
       showToast('目標値・実績値を更新しました');
     }
 
     function openDealModal(editId = null) {
-      const modal = document.getElementById('dealModal');
-      const title = document.getElementById('dealModalTitle');
-
       if (editId) {
-        const deal = appState.deals.find(d => d.id === editId);
-        if (!deal) return;
-        title.innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-indigo-600"></i> 案件情報の編集';
-        document.getElementById('dealIdInput').value = deal.id;
-        document.getElementById('dealClientInput').value = deal.client;
-        document.getElementById('dealPhaseInput').value = deal.phase;
-        document.getElementById('dealProfitInput').value = deal.profit;
-        document.getElementById('dealActionInput').value = deal.nextAction;
-        document.getElementById('dealDueDateInput').value = deal.dueDate;
+        const d = state.deals.find(x => x.id === editId);
+        if (!d) return;
+        document.getElementById('deal-modal-title').textContent = '案件の編集';
+        document.getElementById('deal-id').value = d.id;
+        document.getElementById('deal-client').value = d.client;
+        document.getElementById('deal-phase').value = d.phase;
+        document.getElementById('deal-profit').value = d.profit;
+        document.getElementById('deal-action').value = d.nextAction;
+        document.getElementById('deal-due').value = d.dueDate;
       } else {
-        title.innerHTML = '<i data-lucide="briefcase" class="w-4 h-4 text-indigo-600"></i> 新規案件の登録';
-        document.getElementById('dealIdInput').value = '';
-        document.getElementById('dealClientInput').value = '';
-        document.getElementById('dealPhaseInput').value = '提案';
-        document.getElementById('dealProfitInput').value = 50;
-        document.getElementById('dealActionInput').value = '';
-        document.getElementById('dealDueDateInput').value = getOffsetDateStr(1);
+        document.getElementById('deal-modal-title').textContent = '新規案件の追加';
+        document.getElementById('deal-id').value = '';
+        document.getElementById('deal-client').value = '';
+        document.getElementById('deal-phase').value = '提案中';
+        document.getElementById('deal-profit').value = 50;
+        document.getElementById('deal-action').value = '';
+        document.getElementById('deal-due').value = getDateOffset(1);
       }
-      modal.classList.remove('hidden');
-      lucide.createIcons();
+      document.getElementById('deal-modal').classList.remove('is-hidden');
     }
 
     function closeDealModal() {
-      document.getElementById('dealModal').classList.add('hidden');
-    }
-
-    function setQuickDueDate(offsetDays) {
-      document.getElementById('dealDueDateInput').value = getOffsetDateStr(offsetDays);
+      document.getElementById('deal-modal').classList.add('is-hidden');
     }
 
     function saveDeal(e) {
       e.preventDefault();
-      const id = document.getElementById('dealIdInput').value;
-      const client = document.getElementById('dealClientInput').value.trim();
-      const phase = document.getElementById('dealPhaseInput').value;
-      const profit = parseFloat(document.getElementById('dealProfitInput').value) || 0;
-      const nextAction = document.getElementById('dealActionInput').value.trim();
-      const dueDate = document.getElementById('dealDueDateInput').value;
-
-      if (!client || !nextAction) return;
+      const id = document.getElementById('deal-id').value;
+      const client = document.getElementById('deal-client').value.trim();
+      const phase = document.getElementById('deal-phase').value;
+      const profit = parseFloat(document.getElementById('deal-profit').value) || 0;
+      const nextAction = document.getElementById('deal-action').value.trim();
+      const dueDate = document.getElementById('deal-due').value;
 
       if (id) {
-        const deal = appState.deals.find(d => d.id === id);
-        if (deal) {
-          deal.client = client;
-          deal.phase = phase;
-          deal.profit = profit;
-          deal.nextAction = nextAction;
-          deal.dueDate = dueDate;
+        const d = state.deals.find(x => x.id === id);
+        if (d) {
+          d.client = client;
+          d.phase = phase;
+          d.profit = profit;
+          d.nextAction = nextAction;
+          d.dueDate = dueDate;
         }
-        showToast('案件情報を更新しました');
+        showToast('案件を更新しました');
       } else {
-        appState.deals.unshift({
-          id: 'deal_' + Date.now(),
+        state.deals.unshift({
+          id: 'd_' + Date.now(),
           client,
           phase,
           profit,
           nextAction,
           dueDate,
-          completed: phase === '受注' || phase === '失注'
+          completed: phase === '受注'
         });
-        showToast('新規案件を追加しました');
+        showToast('案件を追加しました');
       }
-      saveState();
+      saveAppState();
       renderDeals();
       closeDealModal();
     }
 
-    function openHelpModal() {
-      document.getElementById('helpModal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-    function closeHelpModal() {
-      document.getElementById('helpModal').classList.add('hidden');
+    function openSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('is-hidden');
     }
 
-    function openResetConfirm() {
-      closeSyncModal();
-      document.getElementById('confirmTitle').textContent = '初期データにリセットしますか？';
-      document.getElementById('confirmMessage').textContent = '現在の進捗・チャット履歴・案件データはサンプルデータに戻ります。';
-      document.getElementById('confirmExecuteBtn').onclick = () => {
-        appState = getInitialSampleData();
-        saveState();
-        renderAll();
-        closeConfirmModal();
-        showToast('サンプルデータにリセットしました');
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('is-hidden');
+    }
+
+    /* =========================================================
+       7. PC⇔スマホ同期・バックアップ・スマホタブ切替
+       ========================================================= */
+    function copySyncUrl() {
+      try {
+        const payload = {
+          kpis: state.kpis,
+          messages: state.messages.slice(-25),
+          deals: state.deals
+        };
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        const url = `${window.location.origin}${window.location.pathname}#sync=${encoded}`;
+
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('引き継ぎ用URLをコピーしました！スマホ等で開いてください');
+      } catch (e) {
+        showToast('URLのコピーに失敗しました');
+      }
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `salespulse_backup_${getDateOffset(0)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('バックアップファイルを保存しました');
+    }
+
+    function importBackupJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.kpis && parsed.deals) {
+            state = parsed;
+            saveAppState();
+            renderAll();
+            closeSettingsModal();
+            showToast('データを復元しました');
+          }
+        } catch (err) {
+          showToast('ファイルの読み込みに失敗しました');
+        }
       };
-      document.getElementById('confirmModal').classList.remove('hidden');
-      lucide.createIcons();
+      reader.readAsText(file);
+      e.target.value = '';
     }
 
-    function closeConfirmModal() {
-      document.getElementById('confirmModal').classList.add('hidden');
+    function resetAllData() {
+      state = createInitialState();
+      saveAppState();
+      renderAll();
+      closeSettingsModal();
+      showToast('初期サンプルデータに戻しました');
+    }
+
+    function switchMobileTab(tab) {
+      const chatPanel = document.getElementById('panel-chat');
+      const dealsPanel = document.getElementById('panel-deals');
+      const navChat = document.getElementById('nav-chat');
+      const navDeals = document.getElementById('nav-deals');
+
+      if (tab === 'chat') {
+        chatPanel.classList.remove('mobile-hidden');
+        dealsPanel.classList.add('mobile-hidden');
+        navChat.classList.add('is-active');
+        navDeals.classList.remove('is-active');
+      } else {
+        chatPanel.classList.add('mobile-hidden');
+        dealsPanel.classList.remove('mobile-hidden');
+        navChat.classList.remove('is-active');
+        navDeals.classList.add('is-active');
+      }
     }
 
     let toastTimer = null;
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('toast');
-      const icon = document.getElementById('toastIcon');
-      document.getElementById('toastMessage').textContent = message;
-
-      icon.setAttribute('data-lucide', type === 'error' ? 'alert-circle' : 'check-circle-2');
-      icon.className = type === 'error' ? 'w-4 h-4 text-rose-400 shrink-0' : 'w-4 h-4 text-emerald-400 shrink-0';
-      lucide.createIcons();
-
-      toast.classList.remove('-translate-y-24', 'opacity-0');
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('is-hidden');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('-translate-y-24', 'opacity-0');
-      }, 3000);
+      toastTimer = setTimeout(() => el.classList.add('is-hidden'), 2800);
     }
 
     function escapeHtml(str) {
@@ -1532,14 +2176,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      lucide.createIcons();
-      // この端末で記憶済み＆パスコード一致なら即座にロック解除
-      const remembered = localStorage.getItem(UNLOCK_REMEMBER_KEY);
+      const remembered = localStorage.getItem(UNLOCKED_KEY);
       if (remembered && remembered === getActivePasscode()) {
         unlockApp();
       } else {
-        const input = document.getElementById('passcodeInput');
-        if (input) input.focus();
+        document.getElementById('passcode-input').focus();
       }
     });
   </script>
