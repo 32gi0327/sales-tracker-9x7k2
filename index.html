@@ -240,4 +240,1142 @@
       background: #fafbfe;
     }
     .msg {
-      max-width:
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      word-break: break-word;
+    }
+    .msg-bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg-user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-time { font-size: 10px; opacity: 0.65; margin-top: 4px; display: block; }
+    .undo-btn {
+      margin-top: 6px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quick-chips {
+      padding: 8px 14px 4px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .chip {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chat-input-row {
+      padding: 8px 14px 12px;
+      display: flex;
+      gap: 8px;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .chat-input-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--primary); }
+
+    /* Deals Area */
+    .filter-tabs {
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tab-pill {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-pill.active { background: #1e293b; color: #fff; }
+    .deals-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .deal-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    .deal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; gap: 8px;
+    }
+    .deal-name { font-weight: 700; font-size: 14px; }
+    .deal-profit {
+      font-size: 12px; font-weight: 700;
+      background: #ecfdf5; color: #059669;
+      padding: 2px 8px; border-radius: 6px;
+    }
+    .deal-next {
+      background: var(--surface-sub);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .deal-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .deal-foot select {
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px;
+    }
+    .due-badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 6px;
+      background: #fef3c7; color: #b45309; font-weight: 600;
+    }
+    .due-badge.overdue { background: #fee2e2; color: #b91c1c; }
+    .icon-btn {
+      background: none; border: none; cursor: pointer; font-size: 14px; padding: 4px; color: var(--text-sub);
+    }
+    .icon-btn:hover { color: var(--text); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 540px;
+      max-height: 88dvh;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-box.modal-lg { max-width: 680px; height: 82dvh; }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .modal-head h3 { font-size: 15px; }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+    .form-group input, .form-group select {
+      padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* AI Mentor Chat inside Modal */
+    .ai-chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ai-msg-bot {
+      align-self: flex-start;
+      max-width: 88%;
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+    .ai-msg-user {
+      align-self: flex-end;
+      max-width: 85%;
+      background: #312e81;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border-bottom-right-radius: 4px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      display: none;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 6px 8px;
+      justify-content: space-around;
+      flex-shrink: 0;
+    }
+    .mobile-nav button {
+      background: none; border: none; padding: 6px 12px;
+      font-size: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer;
+    }
+    .mobile-nav button.active { color: var(--primary); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      header { padding: 8px 12px; }
+      .brand-sub { display: none; }
+      .kpi-wrapper { padding: 8px 12px 4px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .main-grid {
+        grid-template-columns: 1fr;
+        padding: 6px 12px 10px;
+      }
+      .panel.mobile-hide { display: none; }
+      .mobile-nav { display: flex; }
+      .modal-box.modal-lg { height: 90dvh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2>SalesPulse</h2>
+      <p>パスコードを入力してロックを解除してください</p>
+      <input type="password" id="pass-input" class="pass-input" placeholder="••••" inputmode="numeric">
+      <div class="keypad">
+        <button type="button" class="key-btn" onclick="pressKey('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressKey('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressKey('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressKey('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressKey('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressKey('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressKey('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressKey('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressKey('9')">9</button>
+        <button type="button" class="key-btn" onclick="clearKey()">C</button>
+        <button type="button" class="key-btn" onclick="pressKey('0')">0</button>
+        <button type="button" class="key-btn" onclick="backspaceKey()">⌫</button>
+      </div>
+      <label class="lock-remember">
+        <input type="checkbox" id="remember-device" checked>
+        この端末でロック解除を記憶する
+      </label>
+      <div id="lock-error" class="lock-error"></div>
+      <button type="button" class="btn btn-primary btn-block" onclick="tryUnlock()">ロック解除</button>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app-container" class="is-hidden">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">↗</div>
+        <div>
+          <div class="brand-title">
+            SalesPulse
+            <span class="month-badge" id="current-month-label">今月進捗</span>
+          </div>
+          <div class="brand-sub">営業プロセス達成 &amp; デイリー報告チャット</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-soft" onclick="openModal('ai-modal')">💬 AI仕事・壁打ち相談</button>
+        <button type="button" class="btn btn-outline" onclick="openModal('sync-modal')">🔄 同期・設定</button>
+        <button type="button" class="btn btn-dark" onclick="lockApp()">🔒 ロック</button>
+      </div>
+    </header>
+
+    <!-- KPI Section -->
+    <section class="kpi-wrapper" id="kpi-section">
+      <div class="kpi-meta">
+        <span>チャット報告で自動加算（各カードをタップすると目標・実績を直接編集できます）</span>
+        <span>自動保存済み</span>
+      </div>
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <!-- Main 2-Column Content -->
+    <main class="main-grid">
+      <!-- Left: Daily Report Chat -->
+      <section class="panel" id="panel-chat">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">💬 デイリー報告チャット</div>
+            <div class="panel-sub">例：「コール35件、アポ2件、ヒアリング1件、提案1件、受注1社、粗利80万円」</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="quick-chips">
+          <button type="button" class="chip" onclick="fillChat('コール30件、アポ2件')">+ コール30件、アポ2件</button>
+          <button type="button" class="chip" onclick="fillChat('ヒアリング2件、提案1件')">+ ヒアリング2件、提案1件</button>
+          <button type="button" class="chip" onclick="fillChat('受注1社、粗利80万円')">+ 受注1社、粗利80万円</button>
+          <button type="button" class="chip" onclick="fillChat('【案件】株式会社サンプル / 提案中 / 粗利100万 / 見積書送付')">+ 案件追加テンプレ</button>
+        </div>
+        <form class="chat-input-row" onsubmit="handleDailySubmit(event)">
+          <input type="text" id="daily-input" placeholder="今日の活動結果を入力して送信..." autocomplete="off">
+          <button type="submit" class="btn btn-primary">送信</button>
+        </form>
+      </section>
+
+      <!-- Right: Deals & Next Actions -->
+      <section class="panel mobile-hide" id="panel-deals">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">📋 案件・ネクストアクション管理</div>
+            <div class="panel-sub" id="deals-summary">進行中 0件 / 見込み粗利 0万円</div>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openDealModal()">+ 案件追加</button>
+        </div>
+        <div class="filter-tabs" id="filter-tabs">
+          <button type="button" class="tab-pill active" data-stage="all" onclick="setStageFilter('all', this)">すべて</button>
+          <button type="button" class="tab-pill" data-stage="アポ済" onclick="setStageFilter('アポ済', this)">アポ済</button>
+          <button type="button" class="tab-pill" data-stage="ヒアリング" onclick="setStageFilter('ヒアリング', this)">ヒアリング</button>
+          <button type="button" class="tab-pill" data-stage="提案中" onclick="setStageFilter('提案中', this)">提案中</button>
+          <button type="button" class="tab-pill" data-stage="クロージング" onclick="setStageFilter('クロージング', this)">クロージング</button>
+          <button type="button" class="tab-pill" data-stage="受注" onclick="setStageFilter('受注', this)">受注</button>
+        </div>
+        <div class="deals-list" id="deals-list"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Bar -->
+    <nav class="mobile-nav">
+      <button type="button" class="active" onclick="switchMobileTab('chat', this)">💬 デイリー報告</button>
+      <button type="button" onclick="switchMobileTab('deals', this)">📋 案件管理</button>
+      <button type="button" onclick="openModal('ai-modal')">🤖 AI相談</button>
+    </nav>
+  </div>
+
+  <!-- Modal: AI Work & Stance Mentor Chat -->
+  <div id="ai-modal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'ai-modal')">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <div>
+          <h3>🤖 AI仕事・壁打ち相談スペース</h3>
+          <div style="font-size:11px; color:var(--text-sub);">営業の悩み・スタンス整理・ラフな相談や愚痴の壁打ちにどうぞ</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleApiConfig()">🔑 API連携設定</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="clearAiChat()">履歴クリア</button>
+          <button type="button" class="icon-btn" onclick="closeModal('ai-modal')">✕</button>
+        </div>
+      </div>
+
+      <!-- Optional Gemini API Key Box -->
+      <div id="ai-api-box" class="is-hidden" style="padding:10px 16px; background:#eef2ff; border-bottom:1px solid #c7d2fe;">
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">Gemini APIキー設定（任意・空欄でも標準壁打ちモードで動作します）</div>
+        <div style="display:flex; gap:8px;">
+          <input type="password" id="gemini-api-key" placeholder="AIzaSy...（Google AI Studioの無料キー）" style="flex:1; padding:6px 10px; border:1px solid var(--border); border-radius:8px; font-size:13px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveApiKey()">保存</button>
+        </div>
+      </div>
+
+      <div class="ai-chat-area" id="ai-chat-messages"></div>
+
+      <div class="quick-chips">
+        <button type="button" class="chip" onclick="sendQuickAi('最近テレアポで断られ続けて少し気持ちが落ちています。スタンスを整えたい')">断られ続けてしんどい</button>
+        <button type="button" class="chip" onclick="sendQuickAi('今の数字の進捗を見て、優先順位と打ち手を一緒に整理したい')">今の進捗から優先順位を相談</button>
+        <button type="button" class="chip" onclick="sendQuickAi('ヒアリングから提案につなげる時のコツや聞き方を壁打ちしたい')">提案化率を上げる壁打ち</button>
+        <button type="button" class="chip" onclick="sendQuickAi('ちょっと仕事の愚痴やモヤモヤを聞いて整理してほしい')">ラフにモヤモヤを吐き出したい</button>
+      </div>
+      <form class="chat-input-row" onsubmit="handleAiSubmit(event)">
+        <input type="text" id="ai-input" placeholder="仕事の悩み、スタンス、ラフな相談を入力..." autocomplete="off">
+        <button type="submit" class="btn btn-primary" id="ai-send-btn">相談する</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: KPI Edit -->
+  <div id="kpi-modal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'kpi-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="kpi-modal-title">目標・実績の編集</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('kpi-modal')">✕</button>
+      </div>
+      <form class="modal-body" onsubmit="saveSingleKpi(event)">
+        <input type="hidden" id="edit-kpi-key">
+        <div class="form-row">
+          <div class="form-group">
+            <label id="edit-kpi-actual-label">現在の実績値</label>
+            <input type="number" id="edit-kpi-actual" step="any" required>
+          </div>
+          <div class="form-group">
+            <label id="edit-kpi-target-label">今月の目標値</label>
+            <input type="number" id="edit-kpi-target" step="any" required>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('kpi-modal')">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Deal Add/Edit -->
+  <div id="deal-modal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'deal-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="deal-modal-title">案件の追加</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('deal-modal')">✕</button>
+      </div>
+      <form class="modal-body" onsubmit="saveDeal(event)">
+        <input type="hidden" id="edit-deal-id">
+        <div class="form-group">
+          <label>顧客・会社名 *</label>
+          <input type="text" id="deal-company" placeholder="例：株式会社フューチャーテック" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>フェーズ</label>
+            <select id="deal-stage">
+              <option value="アポ済">アポ済</option>
+              <option value="ヒアリング">ヒアリング</option>
+              <option value="提案中">提案中</option>
+              <option value="クロージング">クロージング</option>
+              <option value="受注">受注</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>見込み粗利（万円）</label>
+            <input type="number" id="deal-profit" value="50" min="0" step="any">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ネクストアクション *</label>
+          <input type="text" id="deal-next" placeholder="例：最終見積書を送付し、決裁者同席MTGの日程を確定する" required>
+        </div>
+        <div class="form-group">
+          <label>アクション期日</label>
+          <input type="date" id="deal-due">
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('deal-modal')">キャンセル</button>
+          <button type="submit" class="btn btn-primary">保存する</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Sync & Passcode Settings -->
+  <div id="sync-modal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'sync-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🔄 PC⇔スマホ同期 &amp; パスコード設定</h3>
+        <button type="button" class="icon-btn" onclick="closeModal('sync-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--surface-sub); padding:12px; border-radius:10px; border:1px solid var(--border);">
+          <div style="font-weight:700; margin-bottom:4px;">📱 PC⇔スマホ間のデータ引き継ぎ</div>
+          <p style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">
+            現在の数値・案件データを埋め込んだ専用URLをコピーし、別端末で開くとそのまま復元されます。
+          </p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="copySyncUrl()">🔗 引き継ぎ用URLをコピー</button>
+        </div>
+
+        <div style="background:var(--surface-sub); padding:12px; border-radius:10px; border:1px solid var(--border);">
+          <div style="font-weight:700; margin-bottom:4px;">🔑 パスコード（暗証番号）の変更</div>
+          <p style="font-size:12px; color:var(--text-sub); margin-bottom:8px;">
+            現在の初期パスコード（2026）をお好みの番号・英数字に変更できます。
+          </p>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="new-passcode" placeholder="新しいパスコード（4桁以上推奨）" style="flex:1; padding:8px; border:1px solid var(--border); border-radius:8px;">
+            <button type="button" class="btn btn-dark btn-sm" onclick="updatePasscode()">変更</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-top:4px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetAllData()" style="color:var(--danger);">初期サンプルに戻す</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('sync-modal')">閉じる</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="is-hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'salespulse_v3_data';
+    const PASS_KEY = 'salespulse_v3_pass';
+    const UNLOCK_KEY = 'salespulse_v3_unlocked';
+    const API_KEY_STORAGE = 'salespulse_v3_gemini_key';
+
+    const KPI_META = [
+      { key: 'calls', label: 'コール', unit: '件', color: '#3b82f6' },
+      { key: 'appts', label: 'アポ', unit: '件', color: '#6366f1' },
+      { key: 'hearings', label: 'ヒアリング', unit: '件', color: '#8b5cf6' },
+      { key: 'proposals', label: '提案', unit: '件', color: '#f59e0b' },
+      { key: 'orders', label: '受注者数', unit: '社', color: '#10b981' },
+      { key: 'profit', label: '粗利', unit: '万円', color: '#f43f5e' }
+    ];
+
+    function getTodayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    function getDefaultState() {
+      return {
+        kpis: {
+          calls: { actual: 145, target: 300 },
+          appts: { actual: 12, target: 25 },
+          hearings: { actual: 9, target: 20 },
+          proposals: { actual: 6, target: 15 },
+          orders: { actual: 2, target: 5 },
+          profit: { actual: 180, target: 500 }
+        },
+        messages: [
+          {
+            id: 'm1',
+            sender: 'bot',
+            text: 'お疲れ様です！今日の営業活動をチャットで報告してください。\n「コール35件、アポ2件、粗利80万円」のように送ると上部の達成バーへ自動加算されます。',
+            time: '09:00'
+          }
+        ],
+        deals: [
+          {
+            id: 'd1',
+            company: '株式会社フューチャーテック',
+            stage: '提案中',
+            profit: 120,
+            nextAction: '最終見積書を送付し、決裁者同席MTGの日程を確定する',
+            dueDate: getTodayStr(0)
+          },
+          {
+            id: 'd2',
+            company: '株式会社クラウドネクスト',
+            stage: 'ヒアリング',
+            profit: 80,
+            nextAction: '課題ヒアリングシートを共有し次回提案アポを取得',
+            dueDate: getTodayStr(1)
+          }
+        ],
+        aiMessages: [
+          {
+            sender: 'bot',
+            text: 'お疲れ様です！ここは数字の報告を離れて、営業の悩みやスタンスの整理、ちょっとしたモヤモヤ・愚痴まで何でもラフに話せる壁打ちスペースです。\n今気になっていることや、整理したいテーマがあれば気軽に送ってください。'
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentStageFilter = 'all';
+
+    function loadState() {
+      try {
+        if (window.location.hash && window.location.hash.startsWith('#sync=')) {
+          const encoded = decodeURIComponent(window.location.hash.slice(6));
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (parsed && parsed.kpis) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            setTimeout(() => showToast('別端末のデータを同期しました！'), 500);
+            return parsed;
+          }
+        }
+      } catch (e) {}
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.aiMessages) parsed.aiMessages = getDefaultState().aiMessages;
+          return parsed;
+        }
+      } catch (e) {}
+      return getDefaultState();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Lock / Unlock Logic
+    function getPasscode() {
+      return localStorage.getItem(PASS_KEY) || '2026';
+    }
+
+    function pressKey(num) {
+      const inp = document.getElementById('pass-input');
+      inp.value += num;
+      document.getElementById('lock-error').textContent = '';
+    }
+    function clearKey() {
+      document.getElementById('pass-input').value = '';
+      document.getElementById('lock-error').textContent = '';
+    }
+    function backspaceKey() {
+      const inp = document.getElementById('pass-input');
+      inp.value = inp.value.slice(0, -1);
+    }
+
+    function tryUnlock() {
+      const val = document.getElementById('pass-input').value.trim();
+      if (val === getPasscode()) {
+        if (document.getElementById('remember-device').checked) {
+          localStorage.setItem(UNLOCK_KEY, 'true');
+        }
+        showApp();
+      } else {
+        document.getElementById('lock-error').textContent = 'パスコードが違います';
+        document.getElementById('pass-input').value = '';
+      }
+    }
+
+    function showApp() {
+      document.getElementById('lock-screen').classList.add('is-hidden');
+      document.getElementById('app-container').classList.remove('is-hidden');
+      const now = new Date();
+      document.getElementById('current-month-label').textContent = `${now.getFullYear()}年${now.getMonth() + 1}月 進捗`;
+      renderAll();
+    }
+
+    function lockApp() {
+      localStorage.removeItem(UNLOCK_KEY);
+      document.getElementById('pass-input').value = '';
+      document.getElementById('app-container').classList.add('is-hidden');
+      document.getElementById('lock-screen').classList.remove('is-hidden');
+    }
+
+    document.getElementById('pass-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryUnlock();
+    });
+
+    // Render Functions
+    function renderAll() {
+      renderKpis();
+      renderChat();
+      renderDeals();
+      renderAiChat();
+    }
+
+    function renderKpis() {
+      const grid = document.getElementById('kpi-grid');
+      grid.innerHTML = KPI_META.map(m => {
+        const item = state.kpis[m.key];
+        const pct = item.target > 0 ? Math.round((item.actual / item.target) * 100) : 0;
+        const barW = Math.min(pct, 100);
+        return `
+          <div class="kpi-card" onclick="openKpiModal('${m.key}')">
+            <div class="kpi-top">
+              <span><i class="kpi-dot" style="background:${m.color}"></i>${m.label}</span>
+              <span class="kpi-pct">${pct}%</span>
+            </div>
+            <div class="kpi-val">${item.actual} <span>/ ${item.target}${m.unit}</span></div>
+            <div class="kpi-bar">
+              <div class="kpi-fill" style="width:${barW}%; background:${m.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = state.messages.map(m => {
+        const undoHtml = (m.deltas && !m.undone)
+          ? `<br><button type="button" class="undo-btn" onclick="undoReport('${m.id}')">↩ この加算を取り消す</button>`
+          : (m.undone ? `<div style="font-size:11px; color:#94a3b8; margin-top:4px;">（取り消し済み）</div>` : '');
+        return `
+          <div class="msg ${m.sender === 'user' ? 'msg-user' : 'msg-bot'}">
+            ${escapeHtml(m.text).replace(/\n/g, '<br>')}
+            ${undoHtml}
+            <span class="msg-time">${m.time || ''}</span>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderDeals() {
+      const list = document.getElementById('deals-list');
+      const filtered = currentStageFilter === 'all'
+        ? state.deals
+        : state.deals.filter(d => d.stage === currentStageFilter);
+
+      const activeDeals = state.deals.filter(d => d.stage !== '受注');
+      const totalProfit = activeDeals.reduce((acc, d) => acc + (Number(d.profit) || 0), 0);
+      document.getElementById('deals-summary').textContent = `進行中 ${activeDeals.length}件 / 見込み粗利 ${totalProfit}万円`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:30px 10px; font-size:13px;">該当する案件がありません。「+ 案件追加」から登録できます。</div>`;
+        return;
+      }
+
+      const today = getTodayStr(0);
+      list.innerHTML = filtered.map(d => {
+        let dueText = d.dueDate ? `期日: ${d.dueDate}` : '期日未設定';
+        let dueClass = 'due-badge';
+        if (d.dueDate === today) dueText = '今日まで';
+        else if (d.dueDate && d.dueDate < today && d.stage !== '受注') {
+          dueText = `期限超過 (${d.dueDate})`;
+          dueClass += ' overdue';
+        }
+
+        return `
+          <div class="deal-card">
+            <div class="deal-head">
+              <span class="deal-name">${escapeHtml(d.company)}</span>
+              <span class="deal-profit">粗利 ${d.profit}万円</span>
+            </div>
+            <div class="deal-next"><strong>Next:</strong> ${escapeHtml(d.nextAction)}</div>
+            <div class="deal-foot">
+              <select onchange="changeDealStage('${d.id}', this.value)">
+                ${['アポ済', 'ヒアリング', '提案中', 'クロージング', '受注'].map(st =>
+                  `<option value="${st}" ${d.stage === st ? 'selected' : ''}>${st}</option>`
+                ).join('')}
+              </select>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span class="${dueClass}">${dueText}</span>
+                <button type="button" class="icon-btn" onclick="openDealModal('${d.id}')" title="編集">✏️</button>
+                <button type="button" class="icon-btn" onclick="deleteDeal('${d.id}')" title="削除">🗑️</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Daily Report Chat Parsing
+    function fillChat(txt) {
+      const inp = document.getElementById('daily-input');
+      inp.value = txt;
+      inp.focus();
+    }
+
+    function handleDailySubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('daily-input');
+      const text = inp.value.trim();
+      if (!text) return;
+
+      const nowStr = new Date().toTimeString().slice(0, 5);
+      state.messages.push({
+        id: 'u_' + Date.now(),
+        sender: 'user',
+        text,
+        time: nowStr
+      });
+      inp.value = '';
+
+      if (text.startsWith('【案件】')) {
+        const parts = text.replace('【案件】', '').split('/').map(s => s.trim());
+        const company = parts[0] || '新規案件';
+        const stage = ['アポ済', 'ヒアリング', '提案中', 'クロージング', '受注'].includes(parts[1]) ? parts[1] : 'アポ済';
+        const profitMatch = (parts[2] || '').match(/(\d+(\.\d+)?)/);
+        const profit = profitMatch ? parseFloat(profitMatch[1]) : 50;
+        const nextAction = parts[3] || '次回フォロー連絡';
+
+        state.deals.unshift({
+          id: 'd_' + Date.now(),
+          company,
+          stage,
+          profit,
+          nextAction,
+          dueDate: getTodayStr(1)
+        });
+        state.messages.push({
+          id: 'b_' + Date.now(),
+          sender: 'bot',
+          text: `案件ボードに「${company}（${stage} / 粗利${profit}万円）」を追加しました！`,
+          time: nowStr
+        });
+        saveState();
+        renderAll();
+        return;
+      }
+
+      const deltas = {};
+      const rules = [
+        { key: 'calls', regex: /(?:コール|架電|電話)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
+        { key: 'appts', regex: /(?:アポ|アポイント)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
+        { key: 'hearings', regex: /(?:ヒアリング|商談|面談)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
+        { key: 'proposals', regex: /(?:提案|見積)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
+        { key: 'orders', regex: /(?:受注|成約|契約)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
+        { key: 'profit', regex: /(?:粗利|利益|売上)[^\d\-]*(-?\d+(?:\.\d+)?)/g }
+      ];
+
+      rules.forEach(r => {
+        let m;
+        while ((m = r.regex.exec(text)) !== null) {
+          const val = parseFloat(m[1]);
+          if (!isNaN(val) && val !== 0) {
+            deltas[r.key] = (deltas[r.key] || 0) + val;
+          }
+        }
+      });
+
+      const keys = Object.keys(deltas);
+      if (keys.length > 0) {
+        const summaryLines = [];
+        keys.forEach(k => {
+          state.kpis[k].actual = Math.max(0, Math.round((state.kpis[k].actual + deltas[k]) * 100) / 100);
+          const meta = KPI_META.find(x => x.key === k);
+          const sign = deltas[k] > 0 ? `+${deltas[k]}` : `${deltas[k]}`;
+          summaryLines.push(`・${meta.label}: ${sign}${meta.unit}（累計 ${state.kpis[k].actual}${meta.unit}）`);
+        });
+
+        state.messages.push({
+          id: 'b_' + Date.now(),
+          sender: 'bot',
+          text: `報告を受け付け、達成バーを更新しました！\n${summaryLines.join('\n')}`,
+          deltas,
+          undone: false,
+          time: nowStr
+        });
+      } else {
+        state.messages.push({
+          id: 'b_' + Date.now(),
+          sender: 'bot',
+          text: 'メッセージを記録しました！数値を反映したい場合は「コール20件、アポ1件、粗利50万円」のように項目名と数字を入れて送信してください。',
+          time: nowStr
+        });
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    function undoReport(msgId) {
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg || !msg.deltas || msg.undone) return;
+      Object.keys(msg.deltas).forEach(k => {
+        state.kpis[k].actual = Math.max(0, Math.round((state.kpis[k].actual - msg.deltas[k]) * 100) / 100);
+      });
+      msg.undone = true;
+      saveState();
+      renderAll();
+      showToast('数値の加算を取り消しました');
+    }
+
+    // AI Work & Stance Mentor Chat
+    function toggleApiConfig() {
+      document.getElementById('ai-api-box').classList.toggle('is-hidden');
+      document.getElementById('gemini-api-key').value = localStorage.getItem(API_KEY_STORAGE) || '';
+    }
+
+    function saveApiKey() {
+      const key = document.getElementById('gemini-api-key').value.trim();
+      if (key) {
+        localStorage.setItem(API_KEY_STORAGE, key);
+        showToast('Gemini APIキーを保存しました');
+      } else {
+        localStorage.removeItem(API_KEY_STORAGE);
+        showToast('APIキーを解除しました（標準モードに戻ります）');
+      }
+      document.getElementById('ai-api-box').classList.add('is-hidden');
+    }
+
+    function renderAiChat() {
+      const box = document.getElementById('ai-chat-messages');
+      box.innerHTML = state.aiMessages.map(m => `
+        <div class="${m.sender === 'user' ? 'ai-msg-user' : 'ai-msg-bot'}">${escapeHtml(m.text)}</div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearAiChat() {
+      state.aiMessages = getDefaultState().aiMessages;
+      saveState();
+      renderAiChat();
+    }
+
+    function sendQuickAi(promptText) {
+      document.getElementById('ai-input').value = promptText;
+      handleAiSubmit(new Event('submit'));
+    }
+
+    async function handleAiSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-input');
+      const text = inp.value.trim();
+      if (!text) return;
+
+      state.aiMessages.push({ sender: 'user', text });
+      inp.value = '';
+      renderAiChat();
+
+      const apiKey = localStorage.getItem(API_KEY_STORAGE);
+      if (apiKey) {
+        const btn = document.getElementById('ai-send-btn');
+        btn.disabled = true;
+        btn.textContent = '考え中...';
+        try {
+          const kpiSummary = KPI_META.map(m => `${m.label}:${state.kpis[m.key].actual}/${state.kpis[m.key].target}${m.unit}`).join(', ');
+          const systemContext = `あなたは優秀で共感力の高い営業メンター兼壁打ちパートナーです。ユーザーの現在の今月KPI進捗は（${kpiSummary}）です。仕事の悩み、営業スタンスの整理、ラフな愚痴に対して、まず気持ちを受け止めつつ、押し付けがましくない視点整理や次の一歩を温かく・簡潔に返答してください。`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemContext}\n\nユーザーの相談: ${text}` }] }]
+            })
+          });
+          const data = await res.json();
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (reply) {
+            state.aiMessages.push({ sender: 'bot', text: reply.trim() });
+          } else {
+            throw new Error('API応答エラー');
+          }
+        } catch (err) {
+          state.aiMessages.push({ sender: 'bot', text: generateSmartMentorReply(text) + '\n\n（※API接続に失敗したため標準壁打ちモードで応答しました）' });
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '相談する';
+          saveState();
+          renderAiChat();
+        }
+      } else {
+        setTimeout(() => {
+          state.aiMessages.push({ sender: 'bot', text: generateSmartMentorReply(text) });
+          saveState();
+          renderAiChat();
+        }, 350);
+      }
+    }
+
+    function generateSmartMentorReply(text) {
+      const k = state.kpis;
+      const callPct = k.calls.target ? Math.round((k.calls.actual / k.calls.target) * 100) : 0;
+      const apptPct = k.appts.target ? Math.round((k.appts.actual / k.appts.target) * 100) : 0;
+      const profitPct = k.profit.target ? Math.round((k.profit.actual / k.profit.target) * 100) : 0;
+
+      if (/断られ|しんど|つら|疲|落ち|メンタル|モチベ|愚痴|モヤモヤ/.test(text)) {
+        return `日々本当にお疲れ様です。断られ続けると「自分自身が否定された」ように感じて消耗しますよね。\n\n少しだけ視点を切り替えると、営業の「No」は人格の否定ではなく「今はタイミングや条件が合っていないという情報収集が1件完了した」というだけです。\n\n今すでにコール${k.calls.actual}件（達成率${callPct}%）を積み上げているのは確実な行動の証拠です。今日は無理に結果だけを追わず、「最初の15秒のトーンだけ試す」「1件だけ丁寧に話を聞く」など、自分でコントロールできる小さなテーマ1つだけに絞ってみませんか？今一番引っかかっている場面はどこですか？`;
+      }
+      if (/優先|進捗|数字|目標|整理|どう動/.test(text)) {
+        return `現在の数字から整理すると、このようになっています。\n・コール進捗：${callPct}%（${k.calls.actual}/${k.calls.target}件）\n・アポ進捗：${apptPct}%（${k.appts.actual}/${k.appts.target}件）\n・粗利進捗：${profitPct}%（${k.profit.actual}/${k.profit.target}万円）\n\n進行中の案件は現在${state.deals.filter(d => d.stage !== '受注').length}件あります。短期の数字を作るなら「提案中・クロージング案件のネクストアクションを今日中に1ミリ前に進めること」、来週以降の種まきなら「アポ率が高い時間帯に絞ってコールを集中させること」の2軸に分けると迷いが減ります。今いちばん動かしたい案件やボトルネックはどれですか？`;
+      }
+      if (/ヒアリング|提案|商談|トーク|アポ率|受注/.test(text)) {
+        return `商談や提案の精度を上げる壁打ちですね！\n\n一番効果が出やすいのは、いきなり自社の強みを話す前に「相手が今一番面倒に感じている業務」と「それを放置すると3ヶ月後にどう困るか」を相手の言葉で話してもらうことです。\n\nもしよろしければ、今商談中（または苦戦している）お客様はどんな業種・立場の方で、どのあたりで反応が止まりがちか教えてもらえますか？一緒に切り返しや質問例を組み立てましょう！`;
+      }
+      return `話してくれてありがとうございます。言葉にして外に出すだけでも、頭の中の整理がかなり進みますよね。\n\n今の状況（コール${k.calls.actual}件・アポ${k.appts.actual}件・粗利${k.profit.actual}万円）も踏まえつつ、今のテーマについて\n1. 「自分のコントロールできる行動」と「相手次第の領域」を分ける\n2. 今日終わる最小の一歩だけ決める\nの2つで整理してみるとスッキリしやすいです。\n\nもう少し具体的に、今「こうなったら一番ラクになるのに」と感じていることは何ですか？`;
+    }
+
+    // Modals & Helpers
+    function openModal(id) { document.getElementById(id).classList.remove('is-hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('is-hidden'); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function openKpiModal(key) {
+      const meta = KPI_META.find(m => m.key === key);
+      const item = state.kpis[key];
+      document.getElementById('edit-kpi-key').value = key;
+      document.getElementById('kpi-modal-title').textContent = `${meta.label} の目標・実績編集`;
+      document.getElementById('edit-kpi-actual-label').textContent = `現在の実績値（${meta.unit}）`;
+      document.getElementById('edit-kpi-target-label').textContent = `今月の目標値（${meta.unit}）`;
+      document.getElementById('edit-kpi-actual').value = item.actual;
+      document.getElementById('edit-kpi-target').value = item.target;
+      openModal('kpi-modal');
+    }
+
+    function saveSingleKpi(e) {
+      e.preventDefault();
+      const key = document.getElementById('edit-kpi-key').value;
+      state.kpis[key].actual = parseFloat(document.getElementById('edit-kpi-actual').value) || 0;
+      state.kpis[key].target = parseFloat(document.getElementById('edit-kpi-target').value) || 1;
+      saveState();
+      renderKpis();
+      closeModal('kpi-modal');
+      showToast('目標・実績を更新しました');
+    }
+
+    function openDealModal(id = null) {
+      document.getElementById('edit-deal-id').value = id || '';
+      if (id) {
+        const d = state.deals.find(x => x.id === id);
+        document.getElementById('deal-modal-title').textContent = '案件の編集';
+        document.getElementById('deal-company').value = d.company;
+        document.getElementById('deal-stage').value = d.stage;
+        document.getElementById('deal-profit').value = d.profit;
+        document.getElementById('deal-next').value = d.nextAction;
+        document.getElementById('deal-due').value = d.dueDate || '';
+      } else {
+        document.getElementById('deal-modal-title').textContent = '案件の追加';
+        document.getElementById('deal-company').value = '';
+        document.getElementById('deal-stage').value = 'アポ済';
+        document.getElementById('deal-profit').value = 50;
+        document.getElementById('deal-next').value = '';
+        document.getElementById('deal-due').value = getTodayStr(1);
+      }
+      openModal('deal-modal');
+    }
+
+    function saveDeal(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-deal-id').value;
+      const payload = {
+        id: id || 'd_' + Date.now(),
+        company: document.getElementById('deal-company').value.trim(),
+        stage: document.getElementById('deal-stage').value,
+        profit: parseFloat(document.getElementById('deal-profit').value) || 0,
+        nextAction: document.getElementById('deal-next').value.trim(),
+        dueDate: document.getElementById('deal-due').value
+      };
+      if (id) {
+        const idx = state.deals.findIndex(x => x.id === id);
+        if (idx >= 0) state.deals[idx] = payload;
+      } else {
+        state.deals.unshift(payload);
+      }
+      saveState();
+      renderDeals();
+      closeModal('deal-modal');
+      showToast('案件を保存しました');
+    }
+
+    function changeDealStage(id, newStage) {
+      const d = state.deals.find(x => x.id === id);
+      if (d) {
+        d.stage = newStage;
+        saveState();
+        renderDeals();
+      }
+    }
+
+    function deleteDeal(id) {
+      if (!confirm('この案件を削除しますか？')) return;
+      state.deals = state.deals.filter(x => x.id !== id);
+      saveState();
+      renderDeals();
+      showToast('案件を削除しました');
+    }
+
+    function setStageFilter(stage, btn) {
+      currentStageFilter = stage;
+      document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDeals();
+    }
+
+    function switchMobileTab(tab, btn) {
+      document.querySelectorAll('.mobile-nav button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const chatPanel = document.getElementById('panel-chat');
+      const dealPanel = document.getElementById('panel-deals');
+      if (tab === 'chat') {
+        chatPanel.classList.remove('mobile-hide');
+        dealPanel.classList.add('mobile-hide');
+      } else {
+        chatPanel.classList.add('mobile-hide');
+        dealPanel.classList.remove('mobile-hide');
+      }
+    }
+
+    function copySyncUrl() {
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const url = `${window.location.origin}${window.location.pathname}#sync=${encodeURIComponent(encoded)}`;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('引き継ぎ用URLをコピーしました！スマホ等で開いてください');
+      }).catch(() => {
+        prompt('以下のURLをコピーして別端末で開いてください:', url);
+      });
+    }
+
+    function updatePasscode() {
+      const np = document.getElementById('new-passcode').value.trim();
+      if (!np) return showToast('新しいパスコードを入力してください');
+      localStorage.setItem(PASS_KEY, np);
+      document.getElementById('new-passcode').value = '';
+      showToast(`パスコードを「${np}」に変更しました`);
+    }
+
+    function resetAllData() {
+      if (!confirm('現在のデータをリセットして初期状態に戻しますか？')) return;
+      state = getDefaultState();
+      saveState();
+      renderAll();
+      closeModal('sync-modal');
+      showToast('初期データに戻しました');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('is-hidden');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.add('is-hidden'), 3000);
+    }
+
+    // Init
+    if (localStorage.getItem(UNLOCK_KEY) === 'true') {
+      showApp();
+    }
+  </script>
+</body>
+</html>
