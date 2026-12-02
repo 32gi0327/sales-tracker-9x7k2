@@ -542,116 +542,116 @@
 </head>
 <body>
 
-  <!-- Lock Screen -->
-  <div id="lock-screen">
-    <div class="lock-card">
-      <div class="lock-icon">🔒</div>
-      <h2>SalesPulse</h2>
-      <p>パスコードを入力してロックを解除してください</p>
-      <input type="password" id="pass-input" class="pass-input" placeholder="••••" inputmode="numeric">
-      <div class="keypad">
-        <button type="button" class="key-btn" onclick="pressKey('1')">1</button>
-        <button type="button" class="key-btn" onclick="pressKey('2')">2</button>
-        <button type="button" class="key-btn" onclick="pressKey('3')">3</button>
-        <button type="button" class="key-btn" onclick="pressKey('4')">4</button>
-        <button type="button" class="key-btn" onclick="pressKey('5')">5</button>
-        <button type="button" class="key-btn" onclick="pressKey('6')">6</button>
-        <button type="button" class="key-btn" onclick="pressKey('7')">7</button>
-        <button type="button" class="key-btn" onclick="pressKey('8')">8</button>
-        <button type="button" class="key-btn" onclick="pressKey('9')">9</button>
-        <button type="button" class="key-btn" onclick="clearKey()">C</button>
-        <button type="button" class="key-btn" onclick="pressKey('0')">0</button>
-        <button type="button" class="key-btn" onclick="backspaceKey()">⌫</button>
-      </div>
-      <label class="lock-remember">
-        <input type="checkbox" id="remember-device" checked>
-        この端末でロック解除を記憶する
-      </label>
-      <div id="lock-error" class="lock-error"></div>
-      <button type="button" class="btn btn-primary btn-block" onclick="tryUnlock()">ロック解除</button>
-    </div>
-  </div>
+<!-- Lock Screen -->
+<div id="lock-screen">
+<div class="lock-card">
+<div class="lock-icon">🔒</div>
+<h2>SalesPulse</h2>
+<p>パスコードを入力してロックを解除してください</p>
+<input type="password" id="pass-input" class="pass-input" placeholder="••••" inputmode="numeric">
+<div class="keypad">
+<button type="button" class="key-btn" onclick="pressKey('1')">1</button>
+<button type="button" class="key-btn" onclick="pressKey('2')">2</button>
+<button type="button" class="key-btn" onclick="pressKey('3')">3</button>
+<button type="button" class="key-btn" onclick="pressKey('4')">4</button>
+<button type="button" class="key-btn" onclick="pressKey('5')">5</button>
+<button type="button" class="key-btn" onclick="pressKey('6')">6</button>
+<button type="button" class="key-btn" onclick="pressKey('7')">7</button>
+<button type="button" class="key-btn" onclick="pressKey('8')">8</button>
+<button type="button" class="key-btn" onclick="pressKey('9')">9</button>
+<button type="button" class="key-btn" onclick="clearKey()">C</button>
+<button type="button" class="key-btn" onclick="pressKey('0')">0</button>
+<button type="button" class="key-btn" onclick="backspaceKey()">⌫</button>
+</div>
+<label class="lock-remember">
+<input type="checkbox" id="remember-device" checked>
+この端末でロック解除を記憶する
+</label>
+<div id="lock-error" class="lock-error"></div>
+<button type="button" class="btn btn-primary btn-block" onclick="tryUnlock()">ロック解除</button>
+</div>
+</div>
 
-  <!-- Main App -->
-  <div id="app-container" class="is-hidden">
-    <header>
-      <div class="brand">
-        <div class="brand-logo">↗</div>
-        <div>
-          <div class="brand-title">
-            SalesPulse
-            <span class="month-badge" id="current-month-label">今月</span>
-          </div>
-          <div class="brand-sub">営業プロセス達成 &amp; デイリー報告チャット</div>
-        </div>
-      </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-soft" onclick="openModal('ai-modal')">💬 AI相談<span class="btn-label-desktop">・壁打ち</span></button>
-        <button type="button" class="btn btn-outline" onclick="openModal('sync-modal')">🔄 同期<span class="btn-label-desktop">・設定</span></button>
-        <button type="button" class="btn btn-dark" onclick="lockApp()">🔒<span class="btn-label-desktop"> ロック</span></button>
-      </div>
-    </header>
+<!-- Main App -->
+<div id="app-container" class="is-hidden">
+<header>
+<div class="brand">
+<div class="brand-logo">↗</div>
+<div>
+<div class="brand-title">
+SalesPulse
+<span class="month-badge" id="current-month-label">今月</span>
+</div>
+<div class="brand-sub">営業プロセス達成 &amp; デイリー報告チャット</div>
+</div>
+</div>
+<div class="header-actions">
+<button type="button" class="btn btn-soft" onclick="openModal('ai-modal')">💬 AI相談<span class="btn-label-desktop">・壁打ち</span></button>
+<button type="button" class="btn btn-outline" onclick="openModal('sync-modal')">🔄 同期<span class="btn-label-desktop">・設定</span></button>
+<button type="button" class="btn btn-dark" onclick="lockApp()">🔒<span class="btn-label-desktop"> ロック</span></button>
+</div>
+</header>
 
-    <!-- KPI Section -->
-    <section class="kpi-wrapper" id="kpi-section">
-      <div class="kpi-meta">
-        <span>今月のKPI進捗 <span class="kpi-hint-text">（カードタップで目標・実績を編集）</span></span>
-        <button type="button" class="kpi-toggle-btn" id="kpi-toggle-btn" onclick="toggleKpiBoard()">▲ 閉じる</button>
-      </div>
-      <div class="kpi-grid" id="kpi-grid"></div>
-    </section>
+<!-- KPI Section -->
+<section class="kpi-wrapper" id="kpi-section">
+<div class="kpi-meta">
+<span>今月のKPI進捗 <span class="kpi-hint-text">（カードタップで目標・実績を編集）</span></span>
+<button type="button" class="kpi-toggle-btn" id="kpi-toggle-btn" onclick="toggleKpiBoard()">▲ 閉じる</button>
+</div>
+<div class="kpi-grid" id="kpi-grid"></div>
+</section>
 
-    <!-- Main 2-Column Content -->
-    <main class="main-grid">
-      <!-- Left: Daily Report Chat -->
-      <section class="panel" id="panel-chat">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title">💬 デイリー報告チャット</div>
-            <div class="panel-sub">例：「コール35件、アポ2件、粗利80万円」</div>
-          </div>
-        </div>
-        <div class="chat-messages" id="chat-messages"></div>
-        <div class="quick-chips">
-          <button type="button" class="chip" onclick="fillChat('コール30件、アポ2件')">+ コール30件、アポ2件</button>
-          <button type="button" class="chip" onclick="fillChat('ヒアリング2件、提案1件')">+ ヒアリング2件、提案1件</button>
-          <button type="button" class="chip" onclick="fillChat('受注1社、粗利80万円')">+ 受注1社、粗利80万円</button>
-          <button type="button" class="chip" onclick="fillChat('【案件】株式会社サンプル / 提案中 / 粗利100万 / 見積書送付')">+ 案件追加テンプレ</button>
-        </div>
-        <form class="chat-input-row" onsubmit="handleDailySubmit(event)">
-          <input type="text" id="daily-input" placeholder="今日の活動結果を入力して送信..." autocomplete="off">
-          <button type="submit" class="btn btn-primary">送信</button>
-        </form>
-      </section>
+<!-- Main 2-Column Content -->
+<main class="main-grid">
+<!-- Left: Daily Report Chat -->
+<section class="panel" id="panel-chat">
+<div class="panel-header">
+<div>
+<div class="panel-title">💬 デイリー報告チャット</div>
+<div class="panel-sub">例：「コール35件、アポ2件、粗利80万円」</div>
+</div>
+</div>
+<div class="chat-messages" id="chat-messages"></div>
+<div class="quick-chips">
+<button type="button" class="chip" onclick="fillChat('コール30件、アポ2件')">+ コール30件、アポ2件</button>
+<button type="button" class="chip" onclick="fillChat('ヒアリング2件、提案1件')">+ ヒアリング2件、提案1件</button>
+<button type="button" class="chip" onclick="fillChat('受注1社、粗利80万円')">+ 受注1社、粗利80万円</button>
+<button type="button" class="chip" onclick="fillChat('【案件】株式会社サンプル / 提案中 / 粗利100万 / 見積書送付')">+ 案件追加テンプレ</button>
+</div>
+<form class="chat-input-row" onsubmit="handleDailySubmit(event)">
+<input type="text" id="daily-input" placeholder="今日の活動結果を入力して送信..." autocomplete="off">
+<button type="submit" class="btn btn-primary">送信</button>
+</form>
+</section>
 
-      <!-- Right: Deals & Next Actions -->
-      <section class="panel mobile-hide" id="panel-deals">
-        <div class="panel-header">
-          <div>
-            <div class="panel-title">📋 案件・ネクストアクション管理</div>
-            <div class="panel-sub" id="deals-summary">進行中 0件 / 見込み粗利 0万円</div>
-          </div>
-          <button type="button" class="btn btn-soft btn-sm" onclick="openDealModal()">+ 案件追加</button>
-        </div>
-        <div class="filter-tabs" id="filter-tabs">
-          <button type="button" class="tab-pill active" data-stage="all" onclick="setStageFilter('all', this)">すべて</button>
-          <button type="button" class="tab-pill" data-stage="アポ済" onclick="setStageFilter('アポ済', this)">アポ済</button>
-          <button type="button" class="tab-pill" data-stage="ヒアリング" onclick="setStageFilter('ヒアリング', this)">ヒアリング</button>
-          <button type="button" class="tab-pill" data-stage="提案中" onclick="setStageFilter('提案中', this)">提案中</button>
-          <button type="button" class="tab-pill" data-stage="クロージング" onclick="setStageFilter('クロージング', this)">クロージング</button>
-          <button type="button" class="tab-pill" data-stage="受注" onclick="setStageFilter('受注', this)">受注</button>
-        </div>
-        <div class="deals-list" id="deals-list"></div>
-      </section>
-    </main>
+<!-- Right: Deals & Next Actions -->
+<section class="panel mobile-hide" id="panel-deals">
+<div class="panel-header">
+<div>
+<div class="panel-title">📋 案件・ネクストアクション管理</div>
+<div class="panel-sub" id="deals-summary">進行中 0件 / 見込み粗利 0万円</div>
+</div>
+<button type="button" class="btn btn-soft btn-sm" onclick="openDealModal()">+ 案件追加</button>
+</div>
+<div class="filter-tabs" id="filter-tabs">
+<button type="button" class="tab-pill active" data-stage="all" onclick="setStageFilter('all', this)">すべて</button>
+<button type="button" class="tab-pill" data-stage="アポ済" onclick="setStageFilter('アポ済', this)">アポ済</button>
+<button type="button" class="tab-pill" data-stage="ヒアリング" onclick="setStageFilter('ヒアリング', this)">ヒアリング</button>
+<button type="button" class="tab-pill" data-stage="提案中" onclick="setStageFilter('提案中', this)">提案中</button>
+<button type="button" class="tab-pill" data-stage="クロージング" onclick="setStageFilter('クロージング', this)">クロージング</button>
+<button type="button" class="tab-pill" data-stage="受注" onclick="setStageFilter('受注', this)">受注</button>
+</div>
+<div class="deals-list" id="deals-list"></div>
+</section>
+</main>
 
-    <!-- Mobile Bottom Bar -->
-    <nav class="mobile-nav">
-      <button type="button" class="active" onclick="switchMobileTab('chat', this)">💬 デイリー報告</button>
-      <button type="button" onclick="switchMobileTab('deals', this)">📋 案件管理</button>
-      <button type="button" onclick="openModal('ai-modal')">🤖 AI相談</button>
-    </nav>
-  </div>
+<!-- Mobile Bottom Bar -->
+<nav class="mobile-nav">
+<button type="button" class="active" onclick="switchMobileTab('chat', this)">💬 デイリー報告</button>
+<button type="button" onclick="switchMobileTab('deals', this)">📋 案件管理</button>
+<button type="button" onclick="openModal('ai-modal')">🤖 AI相談</button>
+</nav>
+</div>
 
   <!-- Modal: AI Work & Stance Mentor Chat -->
   <div id="ai-modal" class="modal-backdrop is-hidden" onclick="backdropClose(event, 'ai-modal')">
@@ -802,11 +802,11 @@
   <div id="toast" class="is-hidden"></div>
 
   <script>
-    const STORAGE_KEY = 'salespulse_v3_data';
-    const PASS_KEY = 'salespulse_v3_pass';
-    const UNLOCK_KEY = 'salespulse_v3_unlocked';
-    const API_KEY_STORAGE = 'salespulse_v3_gemini_key';
-    const KPI_COLLAPSE_KEY = 'salespulse_v3_kpi_collapsed';
+    const STORAGE_KEY = 'salespulse_v4_data';
+    const PASS_KEY = 'salespulse_v4_pass';
+    const UNLOCK_KEY = 'salespulse_v4_unlocked';
+    const API_KEY_STORAGE = 'salespulse_v4_gemini_key';
+    const KPI_COLLAPSE_KEY = 'salespulse_v4_kpi_collapsed';
 
     const KPI_META = [
       { key: 'calls', label: 'コール', unit: '件', color: '#3b82f6' },
@@ -868,6 +868,25 @@
       };
     }
 
+    function sanitizeState(rawParsed) {
+      const def = getDefaultState();
+      if (!rawParsed || typeof rawParsed !== 'object') return def;
+      const cleanKpis = {};
+      KPI_META.forEach(m => {
+        const src = rawParsed.kpis && rawParsed.kpis[m.key];
+        cleanKpis[m.key] = {
+          actual: (src && typeof src.actual === 'number' && !isNaN(src.actual)) ? src.actual : def.kpis[m.key].actual,
+          target: (src && typeof src.target === 'number' && !isNaN(src.target) && src.target > 0) ? src.target : def.kpis[m.key].target
+        };
+      });
+      return {
+        kpis: cleanKpis,
+        messages: Array.isArray(rawParsed.messages) && rawParsed.messages.length > 0 ? rawParsed.messages : def.messages,
+        deals: Array.isArray(rawParsed.deals) ? rawParsed.deals : def.deals,
+        aiMessages: Array.isArray(rawParsed.aiMessages) && rawParsed.aiMessages.length > 0 ? rawParsed.aiMessages : def.aiMessages
+      };
+    }
+
     let state = loadState();
     let currentStageFilter = 'all';
 
@@ -875,22 +894,18 @@
       try {
         if (window.location.hash && window.location.hash.startsWith('#sync=')) {
           const encoded = decodeURIComponent(window.location.hash.slice(6));
-          const parsed = JSON.parse(decodeURIComponent(escape(atob(encoded))));
-          if (parsed && parsed.kpis) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-            setTimeout(() => showToast('別端末のデータを同期しました！'), 500);
-            return parsed;
-          }
+          const parsed = sanitizeState(JSON.parse(decodeURIComponent(escape(atob(encoded)))));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          setTimeout(() => showToast('別端末のデータを同期しました！'), 500);
+          return parsed;
         }
       } catch (e) {}
 
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('salespulse_v3_data');
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed.aiMessages) parsed.aiMessages = getDefaultState().aiMessages;
-          return parsed;
+          return sanitizeState(JSON.parse(raw));
         }
       } catch (e) {}
       return getDefaultState();
@@ -922,7 +937,7 @@
 
     // Lock / Unlock Logic
     function getPasscode() {
-      return localStorage.getItem(PASS_KEY) || '2026';
+      return localStorage.getItem(PASS_KEY) || localStorage.getItem('salespulse_v3_pass') || '2026';
     }
 
     function pressKey(num) {
@@ -1067,221 +1082,221 @@
       }).join('');
     }
 
-    // Daily Report Chat Parsing
-    function fillChat(txt) {
-      const inp = document.getElementById('daily-input');
-      inp.value = txt;
-      inp.focus();
-    }
+// Daily Report Chat Parsing
+function fillChat(txt) {
+const inp = document.getElementById('daily-input');
+inp.value = txt;
+inp.focus();
+}
 
-    function handleDailySubmit(e) {
-      e.preventDefault();
-      const inp = document.getElementById('daily-input');
-      const text = inp.value.trim();
-      if (!text) return;
+function handleDailySubmit(e) {
+e.preventDefault();
+const inp = document.getElementById('daily-input');
+const text = inp.value.trim();
+if (!text) return;
 
-      const nowStr = new Date().toTimeString().slice(0, 5);
-      state.messages.push({
-        id: 'u_' + Date.now(),
-        sender: 'user',
-        text,
-        time: nowStr
-      });
-      inp.value = '';
+const nowStr = new Date().toTimeString().slice(0, 5);
+state.messages.push({
+id: 'u_' + Date.now(),
+sender: 'user',
+text,
+time: nowStr
+});
+inp.value = '';
 
-      if (text.startsWith('【案件】')) {
-        const parts = text.replace('【案件】', '').split('/').map(s => s.trim());
-        const company = parts[0] || '新規案件';
-        const stage = ['アポ済', 'ヒアリング', '提案中', 'クロージング', '受注'].includes(parts[1]) ? parts[1] : 'アポ済';
-        const profitMatch = (parts[2] || '').match(/(\d+(\.\d+)?)/);
-        const profit = profitMatch ? parseFloat(profitMatch[1]) : 50;
-        const nextAction = parts[3] || '次回フォロー連絡';
+if (text.startsWith('【案件】')) {
+const parts = text.replace('【案件】', '').split('/').map(s => s.trim());
+const company = parts[0] || '新規案件';
+const stage = ['アポ済', 'ヒアリング', '提案中', 'クロージング', '受注'].includes(parts[1])? parts[1]: 'アポ済';
+const profitMatch = (parts[2] || '').match(/(\d+(\.\d+)?)/);
+const profit = profitMatch? parseFloat(profitMatch[1]): 50;
+const nextAction = parts[3] || '次回フォロー連絡';
 
-        state.deals.unshift({
-          id: 'd_' + Date.now(),
-          company,
-          stage,
-          profit,
-          nextAction,
-          dueDate: getTodayStr(1)
-        });
-        state.messages.push({
-          id: 'b_' + Date.now(),
-          sender: 'bot',
-          text: `案件ボードに「${company}（${stage} / 粗利${profit}万円）」を追加しました！`,
-          time: nowStr
-        });
-        saveState();
-        renderAll();
-        return;
-      }
+state.deals.unshift({
+id: 'd_' + Date.now(),
+company,
+stage,
+profit,
+nextAction,
+dueDate: getTodayStr(1)
+});
+state.messages.push({
+id: 'b_' + Date.now(),
+sender: 'bot',
+text: `案件ボードに「${company}（${stage} / 粗利${profit}万円）」を追加しました！`,
+time: nowStr
+});
+saveState();
+renderAll();
+return;
+}
 
-      const deltas = {};
-      const rules = [
-        { key: 'calls', regex: /(?:コール|架電|電話)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
-        { key: 'appts', regex: /(?:アポ|アポイント)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
-        { key: 'hearings', regex: /(?:ヒアリング|商談|面談)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
-        { key: 'proposals', regex: /(?:提案|見積)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
-        { key: 'orders', regex: /(?:受注|成約|契約)[^\d\-]*(-?\d+(?:\.\d+)?)/g },
-        { key: 'profit', regex: /(?:粗利|利益|売上)[^\d\-]*(-?\d+(?:\.\d+)?)/g }
-      ];
+const deltas = {};
+const rules = [
+{ key: 'calls', regex: /(?:コール|架電|電話)[^\d\-]*(-?\d+(?:\.\d+)?)/g},
+{ key: 'appts', regex: /(?:アポ|アポイント)[^\d\-]*(-?\d+(?:\.\d+)?)/g},
+{ key: 'hearings', regex: /(?:ヒアリング|商談|面談)[^\d\-]*(-?\d+(?:\.\d+)?)/g},
+{ key: 'proposals', regex: /(?:提案|見積)[^\d\-]*(-?\d+(?:\.\d+)?)/g},
+{ key: 'orders', regex: /(?:受注|成約|契約)[^\d\-]*(-?\d+(?:\.\d+)?)/g},
+{ key: 'profit', regex: /(?:粗利|利益|売上)[^\d\-]*(-?\d+(?:\.\d+)?)/g}
+];
 
-      rules.forEach(r => {
-        let m;
-        while ((m = r.regex.exec(text)) !== null) {
-          const val = parseFloat(m[1]);
-          if (!isNaN(val) && val !== 0) {
-            deltas[r.key] = (deltas[r.key] || 0) + val;
-          }
-        }
-      });
+rules.forEach(r => {
+let m;
+while ((m = r.regex.exec(text))!== null) {
+const val = parseFloat(m[1]);
+if (!isNaN(val) && val!== 0) {
+deltas[r.key] = (deltas[r.key] || 0) + val;
+}
+}
+});
 
-      const keys = Object.keys(deltas);
-      if (keys.length > 0) {
-        const summaryLines = [];
-        keys.forEach(k => {
-          state.kpis[k].actual = Math.max(0, Math.round((state.kpis[k].actual + deltas[k]) * 100) / 100);
-          const meta = KPI_META.find(x => x.key === k);
-          const sign = deltas[k] > 0 ? `+${deltas[k]}` : `${deltas[k]}`;
-          summaryLines.push(`・${meta.label}: ${sign}${meta.unit}（累計 ${state.kpis[k].actual}${meta.unit}）`);
-        });
+const keys = Object.keys(deltas);
+if (keys.length > 0) {
+const summaryLines = [];
+keys.forEach(k => {
+state.kpis[k].actual = Math.max(0, Math.round((state.kpis[k].actual + deltas[k]) * 100) / 100);
+const meta = KPI_META.find(x => x.key === k);
+const sign = deltas[k] > 0? `+${deltas[k]}`: `${deltas[k]}`;
+summaryLines.push(`・${meta.label}: ${sign}${meta.unit}（累計 ${state.kpis[k].actual}${meta.unit}）`);
+});
 
-        state.messages.push({
-          id: 'b_' + Date.now(),
-          sender: 'bot',
-          text: `報告を受け付け、達成バーを更新しました！\n${summaryLines.join('\n')}`,
-          deltas,
-          undone: false,
-          time: nowStr
-        });
-      } else {
-        state.messages.push({
-          id: 'b_' + Date.now(),
-          sender: 'bot',
-          text: 'メッセージを記録しました！数値を反映したい場合は「コール20件、アポ1件、粗利50万円」のように項目名と数字を入れて送信してください。',
-          time: nowStr
-        });
-      }
+state.messages.push({
+id: 'b_' + Date.now(),
+sender: 'bot',
+text: `報告を受け付け、達成バーを更新しました！\n${summaryLines.join('\n')}`,
+deltas,
+undone: false,
+time: nowStr
+});
+} else {
+state.messages.push({
+id: 'b_' + Date.now(),
+sender: 'bot',
+text: 'メッセージを記録しました！数値を反映したい場合は「コール20件、アポ1件、粗利50万円」のように項目名と数字を入れて送信してください。',
+time: nowStr
+});
+}
 
-      saveState();
-      renderAll();
-    }
+saveState();
+renderAll();
+}
 
-    function undoReport(msgId) {
-      const msg = state.messages.find(m => m.id === msgId);
-      if (!msg || !msg.deltas || msg.undone) return;
-      Object.keys(msg.deltas).forEach(k => {
-        state.kpis[k].actual = Math.max(0, Math.round((state.kpis[k].actual - msg.deltas[k]) * 100) / 100);
-      });
-      msg.undone = true;
-      saveState();
-      renderAll();
-      showToast('数値の加算を取り消しました');
-    }
+function undoReport(msgId) {
+const msg = state.messages.find(m => m.id === msgId);
+if (!msg ||!msg.deltas || msg.undone) return;
+Object.keys(msg.deltas).forEach(k => {
+state.kpis[k].actual = Math.max(0, Math.round((state.kpis[k].actual - msg.deltas[k]) * 100) / 100);
+});
+msg.undone = true;
+saveState();
+renderAll();
+showToast('数値の加算を取り消しました');
+}
 
-    // AI Work & Stance Mentor Chat
-    function toggleApiConfig() {
-      document.getElementById('ai-api-box').classList.toggle('is-hidden');
-      document.getElementById('gemini-api-key').value = localStorage.getItem(API_KEY_STORAGE) || '';
-    }
+// AI Work & Stance Mentor Chat
+function toggleApiConfig() {
+document.getElementById('ai-api-box').classList.toggle('is-hidden');
+document.getElementById('gemini-api-key').value = localStorage.getItem(API_KEY_STORAGE) || '';
+}
 
-    function saveApiKey() {
-      const key = document.getElementById('gemini-api-key').value.trim();
-      if (key) {
-        localStorage.setItem(API_KEY_STORAGE, key);
-        showToast('Gemini APIキーを保存しました');
-      } else {
-        localStorage.removeItem(API_KEY_STORAGE);
-        showToast('APIキーを解除しました（標準モードに戻ります）');
-      }
-      document.getElementById('ai-api-box').classList.add('is-hidden');
-    }
+function saveApiKey() {
+const key = document.getElementById('gemini-api-key').value.trim();
+if (key) {
+localStorage.setItem(API_KEY_STORAGE, key);
+showToast('Gemini APIキーを保存しました');
+} else {
+localStorage.removeItem(API_KEY_STORAGE);
+showToast('APIキーを解除しました（標準モードに戻ります）');
+}
+document.getElementById('ai-api-box').classList.add('is-hidden');
+}
 
-    function renderAiChat() {
-      const box = document.getElementById('ai-chat-messages');
-      box.innerHTML = state.aiMessages.map(m => `
-        <div class="${m.sender === 'user' ? 'ai-msg-user' : 'ai-msg-bot'}">${escapeHtml(m.text)}</div>
-      `).join('');
-      box.scrollTop = box.scrollHeight;
-    }
+function renderAiChat() {
+const box = document.getElementById('ai-chat-messages');
+box.innerHTML = state.aiMessages.map(m => `
+<div class="${m.sender === 'user'? 'ai-msg-user': 'ai-msg-bot'}">${escapeHtml(m.text)}</div>
+`).join('');
+box.scrollTop = box.scrollHeight;
+}
 
-    function clearAiChat() {
-      state.aiMessages = getDefaultState().aiMessages;
-      saveState();
-      renderAiChat();
-    }
+function clearAiChat() {
+state.aiMessages = getDefaultState().aiMessages;
+saveState();
+renderAiChat();
+}
 
-    function sendQuickAi(promptText) {
-      document.getElementById('ai-input').value = promptText;
-      handleAiSubmit(new Event('submit'));
-    }
+function sendQuickAi(promptText) {
+document.getElementById('ai-input').value = promptText;
+handleAiSubmit(new Event('submit'));
+}
 
-    async function handleAiSubmit(e) {
-      e.preventDefault();
-      const inp = document.getElementById('ai-input');
-      const text = inp.value.trim();
-      if (!text) return;
+async function handleAiSubmit(e) {
+e.preventDefault();
+const inp = document.getElementById('ai-input');
+const text = inp.value.trim();
+if (!text) return;
 
-      state.aiMessages.push({ sender: 'user', text });
-      inp.value = '';
-      renderAiChat();
+state.aiMessages.push({ sender: 'user', text});
+inp.value = '';
+renderAiChat();
 
-      const apiKey = localStorage.getItem(API_KEY_STORAGE);
-      if (apiKey) {
-        const btn = document.getElementById('ai-send-btn');
-        btn.disabled = true;
-        btn.textContent = '...';
-        try {
-          const kpiSummary = KPI_META.map(m => `${m.label}:${state.kpis[m.key].actual}/${state.kpis[m.key].target}${m.unit}`).join(', ');
-          const systemContext = `あなたは優秀で共感力の高い営業メンター兼壁打ちパートナーです。ユーザーの現在の今月KPI進捗は（${kpiSummary}）です。仕事の悩み、営業スタンスの整理、ラフな愚痴に対して、まず気持ちを受け止めつつ、押し付けがましくない視点整理や次の一歩を温かく・簡潔に返答してください。`;
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `${systemContext}\n\nユーザーの相談: ${text}` }] }]
-            })
-          });
-          const data = await res.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (reply) {
-            state.aiMessages.push({ sender: 'bot', text: reply.trim() });
-          } else {
-            throw new Error('API応答エラー');
-          }
-        } catch (err) {
-          state.aiMessages.push({ sender: 'bot', text: generateSmartMentorReply(text) + '\n\n（※API接続に失敗したため標準壁打ちモードで応答しました）' });
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '相談';
-          saveState();
-          renderAiChat();
-        }
-      } else {
-        setTimeout(() => {
-          state.aiMessages.push({ sender: 'bot', text: generateSmartMentorReply(text) });
-          saveState();
-          renderAiChat();
-        }, 350);
-      }
-    }
+const apiKey = localStorage.getItem(API_KEY_STORAGE);
+if (apiKey) {
+const btn = document.getElementById('ai-send-btn');
+btn.disabled = true;
+btn.textContent = '...';
+try {
+const kpiSummary = KPI_META.map(m => `${m.label}:${state.kpis[m.key].actual}/${state.kpis[m.key].target}${m.unit}`).join(', ');
+const systemContext = `あなたは優秀で共感力の高い営業メンター兼壁打ちパートナーです。ユーザーの現在の今月KPI進捗は（${kpiSummary}）です。仕事の悩み、営業スタンスの整理、ラフな愚痴に対して、まず気持ちを受け止めつつ、押し付けがましくない視点整理や次の一歩を温かく・簡潔に返答してください。`;
+const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json'},
+body: JSON.stringify({
+contents: [{ parts: [{ text: `${systemContext}\n\nユーザーの相談: ${text}`}]}]
+})
+});
+const data = await res.json();
+const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+if (reply) {
+state.aiMessages.push({ sender: 'bot', text: reply.trim()});
+} else {
+throw new Error('API応答エラー');
+}
+} catch (err) {
+state.aiMessages.push({ sender: 'bot', text: generateSmartMentorReply(text) + '\n\n（※API接続に失敗したため標準壁打ちモードで応答しました）'});
+} finally {
+btn.disabled = false;
+btn.textContent = '相談';
+saveState();
+renderAiChat();
+}
+} else {
+setTimeout(() => {
+state.aiMessages.push({ sender: 'bot', text: generateSmartMentorReply(text)});
+saveState();
+renderAiChat();
+}, 350);
+}
+}
 
-    function generateSmartMentorReply(text) {
-      const k = state.kpis;
-      const callPct = k.calls.target ? Math.round((k.calls.actual / k.calls.target) * 100) : 0;
-      const apptPct = k.appts.target ? Math.round((k.appts.actual / k.appts.target) * 100) : 0;
-      const profitPct = k.profit.target ? Math.round((k.profit.actual / k.profit.target) * 100) : 0;
+function generateSmartMentorReply(text) {
+const k = state.kpis;
+const callPct = k.calls.target? Math.round((k.calls.actual / k.calls.target) * 100): 0;
+const apptPct = k.appts.target? Math.round((k.appts.actual / k.appts.target) * 100): 0;
+const profitPct = k.profit.target? Math.round((k.profit.actual / k.profit.target) * 100): 0;
 
-      if (/断られ|しんど|つら|疲|落ち|メンタル|モチベ|愚痴|モヤモヤ/.test(text)) {
-        return `日々本当にお疲れ様です。断られ続けると「自分自身が否定された」ように感じて消耗しますよね。\n\n少しだけ視点を切り替えると、営業の「No」は人格の否定ではなく「今はタイミングや条件が合っていないという情報収集が1件完了した」というだけです。\n\n今すでにコール${k.calls.actual}件（達成率${callPct}%）を積み上げているのは確実な行動の証拠です。今日は無理に結果だけを追わず、「最初の15秒のトーンだけ試す」「1件だけ丁寧に話を聞く」など、自分でコントロールできる小さなテーマ1つだけに絞ってみませんか？今一番引っかかっている場面はどこですか？`;
-      }
-      if (/優先|進捗|数字|目標|整理|どう動/.test(text)) {
-        return `現在の数字から整理すると、このようになっています。\n・コール進捗：${callPct}%（${k.calls.actual}/${k.calls.target}件）\n・アポ進捗：${apptPct}%（${k.appts.actual}/${k.appts.target}件）\n・粗利進捗：${profitPct}%（${k.profit.actual}/${k.profit.target}万円）\n\n進行中の案件は現在${state.deals.filter(d => d.stage !== '受注').length}件あります。短期の数字を作るなら「提案中・クロージング案件のネクストアクションを今日中に1ミリ前に進めること」、来週以降の種まきなら「アポ率が高い時間帯に絞ってコールを集中させること」の2軸に分けると迷いが減ります。今いちばん動かしたい案件やボトルネックはどれですか？`;
-      }
-      if (/ヒアリング|提案|商談|トーク|アポ率|受注/.test(text)) {
-        return `商談や提案の精度を上げる壁打ちですね！\n\n一番効果が出やすいのは、いきなり自社の強みを話す前に「相手が今一番面倒に感じている業務」と「それを放置すると3ヶ月後にどう困るか」を相手の言葉で話してもらうことです。\n\nもしよろしければ、今商談中（または苦戦している）お客様はどんな業種・立場の方で、どのあたりで反応が止まりがちか教えてもらえますか？一緒に切り返しや質問例を組み立てましょう！`;
-      }
-      return `話してくれてありがとうございます。言葉にして外に出すだけでも、頭の中の整理がかなり進みますよね。\n\n今の状況（コール${k.calls.actual}件・アポ${k.appts.actual}件・粗利${k.profit.actual}万円）も踏まえつつ、今のテーマについて\n1. 「自分のコントロールできる行動」と「相手次第の領域」を分ける\n2. 今日終わる最小の一歩だけ決める\nの2つで整理してみるとスッキリしやすいです。\n\nもう少し具体的に、今「こうなったら一番ラクになるのに」と感じていることは何ですか？`;
-    }
+if (/断られ|しんど|つら|疲|落ち|メンタル|モチベ|愚痴|モヤモヤ/.test(text)) {
+return `日々本当にお疲れ様です。断られ続けると「自分自身が否定された」ように感じて消耗しますよね。\n\n少しだけ視点を切り替えると、営業の「No」は人格の否定ではなく「今はタイミングや条件が合っていないという情報収集が1件完了した」というだけです。\n\n今すでにコール${k.calls.actual}件（達成率${callPct}%）を積み上げているのは確実な行動の証拠です。今日は無理に結果だけを追わず、「最初の15秒のトーンだけ試す」「1件だけ丁寧に話を聞く」など、自分でコントロールできる小さなテーマ1つだけに絞ってみませんか？今一番引っかかっている場面はどこですか？`;
+}
+if (/優先|進捗|数字|目標|整理|どう動/.test(text)) {
+return `現在の数字から整理すると、このようになっています。\n・コール進捗：${callPct}%（${k.calls.actual}/${k.calls.target}件）\n・アポ進捗：${apptPct}%（${k.appts.actual}/${k.appts.target}件）\n・粗利進捗：${profitPct}%（${k.profit.actual}/${k.profit.target}万円）\n\n進行中の案件は現在${state.deals.filter(d => d.stage!== '受注').length}件あります。短期の数字を作るなら「提案中・クロージング案件のネクストアクションを今日中に1ミリ前に進めること」、来週以降の種まきなら「アポ率が高い時間帯に絞ってコールを集中させること」の2軸に分けると迷いが減ります。今いちばん動かしたい案件やボトルネックはどれですか？`;
+}
+if (/ヒアリング|提案|商談|トーク|アポ率|受注/.test(text)) {
+return `商談や提案の精度を上げる壁打ちですね！\n\n一番効果が出やすいのは、いきなり自社の強みを話す前に「相手が今一番面倒に感じている業務」と「それを放置すると3ヶ月後にどう困るか」を相手の言葉で話してもらうことです。\n\nもしよろしければ、今商談中（または苦戦している）お客様はどんな業種・立場の方で、どのあたりで反応が止まりがちか教えてもらえますか？一緒に切り返しや質問例を組み立てましょう！`;
+}
+return `話してくれてありがとうございます。言葉にして外に出すだけでも、頭の中の整理がかなり進みますよね。\n\n今の状況（コール${k.calls.actual}件・アポ${k.appts.actual}件・粗利${k.profit.actual}万円）も踏まえつつ、今のテーマについて\n1. 「自分のコントロールできる行動」と「相手次第の領域」を分ける\n2. 今日終わる最小の一歩だけ決める\nの2つで整理してみるとスッキリしやすいです。\n\nもう少し具体的に、今「こうなったら一番ラクになるのに」と感じていることは何ですか？`;
+}
 
     // Modals & Helpers
     function openModal(id) { document.getElementById(id).classList.remove('is-hidden'); }
